@@ -1,0 +1,44 @@
+# Node Dependencies
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+**/*.log
+
+# Environment Files (Never commit credentials or database URIs)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env
+**/*.env
+backend/.env
+frontend/.env
+
+# Build Output
+dist/
+**/dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+frontend/dist/
+
+# Cloud Provider Temporary Directories
+.vercel/
+.render/
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db

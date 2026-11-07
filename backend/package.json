@@ -1,0 +1,41 @@
+{
+  "name": "menumargin-backend",
+  "version": "1.0.0",
+  "description": "MenuMargin – Menu Cost and Margin Planner API",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seeds/seed.js",
+    "test": "node src/tests/apiTest.js",
+    "test:security": "node src/tests/securityTest.js",
+    "test:analytics": "node src/tests/analyticsTest.js",
+    "test:impact": "node src/tests/priceImpactTest.js",
+    "test:engine": "node src/tests/calculationEngineTest.js",
+    "test:all": "node src/tests/runAllTests.js"
+  },
+  "keywords": [
+    "menumargin",
+    "recipe",
+    "cost",
+    "margin"
+  ],
+  "author": "Manish BNR (2102508599)",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.12.0",
+    "pdfkit": "^0.20.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
