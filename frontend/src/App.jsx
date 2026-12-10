@@ -16,8 +16,8 @@ function PageLoader() {
   return (
     <div className="min-h-[50vh] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 rounded-full border-2 border-[#8B5CF6] border-t-transparent animate-spin" />
-        <span className="text-xs text-slate-400 font-medium tracking-wide">Loading workspace...</span>
+        <div className="w-8 h-8 rounded-full border-2 border-[#496B50] border-t-transparent animate-spin" />
+        <span className="text-xs text-[#788278] font-medium tracking-wide">Loading workspace...</span>
       </div>
     </div>
   );

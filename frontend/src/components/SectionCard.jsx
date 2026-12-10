@@ -9,13 +9,13 @@ export default function SectionCard({
 }) {
   return (
     <div
-      className={`rounded-2xl bg-[#151D30] border border-slate-800/80 shadow-sm overflow-hidden ${className}`}
+      className={`rounded-xl bg-[#FFFEFA] border border-[#E4E1D7] shadow-sm overflow-hidden ${className}`}
     >
       {(title || action) && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-6 py-4 border-b border-slate-800/80 bg-slate-900/30">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-6 py-4 border-b border-[#E5E2D9] bg-[#FBFAF6]">
           <div className="flex items-center gap-3">
             {Icon && (
-              <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#8B5CF6]">
+              <div className="w-8 h-8 rounded-lg bg-[#314C3B]/15 border border-[#496B50]/30 flex items-center justify-center text-[#496B50]">
                 <Icon size={16} />
               </div>
             )}
@@ -25,13 +25,13 @@ export default function SectionCard({
                   {title}
                 </h3>
                 {badge && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700/60">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEECE4] text-[#526257] border border-[#E4E1D7]">
                     {badge}
                   </span>
                 )}
               </div>
               {subtitle && (
-                <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>
+                <p className="text-xs text-[#788278] mt-0.5">{subtitle}</p>
               )}
             </div>
           </div>

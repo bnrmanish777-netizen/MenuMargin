@@ -163,11 +163,11 @@ export default function PriceImpact() {
 
       {/* Global Error Notice */}
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-sm">
           <span>{error}</span>
           <button
             onClick={loadData}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3E3DE] hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw size={12} />
             Retry
@@ -223,22 +223,22 @@ export default function PriceImpact() {
             {summaryData.smartInsights.map((insight, idx) => {
               const borderTheme =
                 insight.type === 'ALERT'
-                  ? 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+                  ? 'border-[#EBD4CE] bg-[#F8EEEB] text-[#A85D52]'
                   : insight.type === 'WARNING'
-                  ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                  ? 'border-[#EAD8C5] bg-amber-500/10 text-amber-300'
                   : insight.type === 'RECOMMENDATION'
-                  ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                  : 'border-[#8B5CF6]/30 bg-[#8B5CF6]/10 text-purple-300';
+                  ? 'border-[#D8E2D3] bg-emerald-500/10 text-emerald-300'
+                  : 'border-[#496B50]/30 bg-[#314C3B]/10 text-[#496B50]';
 
               const iconBadge =
                 insight.type === 'ALERT' ? (
-                  <ShieldAlert size={16} className="text-rose-400 flex-shrink-0 mt-0.5" />
+                  <ShieldAlert size={16} className="text-[#A85D52] flex-shrink-0 mt-0.5" />
                 ) : insight.type === 'WARNING' ? (
-                  <AlertTriangle size={16} className="text-amber-400 flex-shrink-0 mt-0.5" />
+                  <AlertTriangle size={16} className="text-[#B77948] flex-shrink-0 mt-0.5" />
                 ) : insight.type === 'RECOMMENDATION' ? (
-                  <CheckCircle2 size={16} className="text-[#22C55E] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} className="text-[#66835F] flex-shrink-0 mt-0.5" />
                 ) : (
-                  <Info size={16} className="text-[#8B5CF6] flex-shrink-0 mt-0.5" />
+                  <Info size={16} className="text-[#496B50] flex-shrink-0 mt-0.5" />
                 );
 
               return (
@@ -251,7 +251,7 @@ export default function PriceImpact() {
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                       {insight.title}
                     </h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-[#526257] leading-relaxed">
                       {insight.message}
                     </p>
                   </div>
@@ -275,18 +275,18 @@ export default function PriceImpact() {
           {/* Simulator Controls Strip */}
           <form
             onSubmit={handleRunSimulation}
-            className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4"
+            className="p-5 rounded-2xl bg-[#F7F6F1]/70 border border-[#E4E1D7] space-y-4"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
               {/* Ingredient Selector */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Select Ingredient to Simulate
                 </label>
                 <select
                   value={simIngredientId}
                   onChange={(e) => handleSelectSimIngredient(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#EEECE4] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
                 >
                   {ingredients.map((ing) => (
                     <option key={ing._id} value={ing._id}>
@@ -298,17 +298,17 @@ export default function PriceImpact() {
 
               {/* Current Baseline (Read-Only) */}
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1.5">
+                <label className="block text-xs font-semibold text-[#788278] mb-1.5">
                   Current Database Price
                 </label>
-                <div className="px-3.5 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs font-mono text-slate-300">
+                <div className="px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#E4E1D7] text-xs font-mono text-[#526257]">
                   ₹{selectedIngredientDoc?.pricePerUnit?.toFixed(2) || '0.00'} / {selectedIngredientDoc?.unit || 'unit'}
                 </div>
               </div>
 
               {/* Simulated Price Input */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Hypothetical New Price (₹) *
                 </label>
                 <input
@@ -319,7 +319,7 @@ export default function PriceImpact() {
                   placeholder="e.g. 400"
                   value={simPrice}
                   onChange={(e) => setSimPrice(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#EEECE4] border border-[#DEDCD2] text-xs text-white font-mono focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
@@ -338,10 +338,10 @@ export default function PriceImpact() {
             </div>
 
             {/* Target Margin Selector Strip */}
-            <div className="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="pt-3 border-t border-[#E4E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-slate-400 font-medium">Target Gross Margin %:</span>
-                <div className="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
+                <span className="text-[#788278] font-medium">Target Gross Margin %:</span>
+                <div className="inline-flex rounded-lg bg-[#EEECE4] p-0.5 border border-[#DEDCD2]">
                   {[50, 60, 65, 70, 75, 80].map((m) => (
                     <button
                       key={m}
@@ -352,8 +352,8 @@ export default function PriceImpact() {
                       }}
                       className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
                         simTargetMargin === m
-                          ? 'bg-[#8B5CF6] text-white shadow-sm'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'bg-[#314C3B] text-white shadow-sm'
+                          : 'text-[#788278] hover:text-[#26382D]'
                       }`}
                     >
                       {m}%
@@ -362,15 +362,15 @@ export default function PriceImpact() {
                 </div>
               </div>
 
-              <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                <ShieldAlert size={13} className="text-[#22C55E]" />
+              <div className="text-[11px] text-[#788278] flex items-center gap-1.5">
+                <ShieldAlert size={13} className="text-[#66835F]" />
                 <span>Simulation Guarantee: Zero MongoDB mutations performed</span>
               </div>
             </div>
           </form>
 
           {simError && (
-            <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs">
+            <div className="p-3 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-xs">
               {simError}
             </div>
           )}
@@ -379,64 +379,64 @@ export default function PriceImpact() {
           {simulationResult && (
             <div className="space-y-5">
               {/* Top Simulation Highlights */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-[#8B5CF6]/15 via-purple-500/10 to-transparent border border-[#8B5CF6]/30 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+              <div className="p-4 rounded-xl bg-gradient-to-r from-[#314C3B]/15 via-[#EDF1E9] to-transparent border border-[#496B50]/30 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                     Simulated Price Shift
                   </span>
                   <span className="text-base font-extrabold text-white mt-0.5 block">
                     {simulationResult.ingredient.percentageChange > 0 ? '+' : ''}
                     {simulationResult.ingredient.percentageChange}%
                   </span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-[#788278]">
                     ₹{simulationResult.ingredient.currentPrice} → ₹{simulationResult.ingredient.simulatedPrice}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                     Dishes Affected
                   </span>
-                  <span className="text-base font-extrabold text-[#8B5CF6] mt-0.5 block">
+                  <span className="text-base font-extrabold text-[#496B50] mt-0.5 block">
                     {simulationResult.affectedRecipesCount} Recipes
                   </span>
-                  <span className="text-[10px] text-slate-400">use this ingredient</span>
+                  <span className="text-[10px] text-[#788278]">use this ingredient</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                     Total Prep Cost Delta
                   </span>
                   <span
                     className={`text-base font-extrabold mt-0.5 block ${
-                      simulationResult.totalBatchCostDelta > 0 ? 'text-amber-400' : 'text-[#22C55E]'
+                      simulationResult.totalBatchCostDelta > 0 ? 'text-[#B77948]' : 'text-[#66835F]'
                     }`}
                   >
                     {simulationResult.totalBatchCostDelta > 0 ? '+' : ''}₹
                     {simulationResult.totalBatchCostDelta.toFixed(2)}
                   </span>
-                  <span className="text-[10px] text-slate-400">across all batches</span>
+                  <span className="text-[10px] text-[#788278]">across all batches</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                     Average Margin Drop
                   </span>
                   <span
                     className={`text-base font-extrabold mt-0.5 block ${
-                      simulationResult.avgMarginDrop < 0 ? 'text-rose-400' : 'text-[#22C55E]'
+                      simulationResult.avgMarginDrop < 0 ? 'text-[#A85D52]' : 'text-[#66835F]'
                     }`}
                   >
                     {simulationResult.avgMarginDrop}%
                   </span>
-                  <span className="text-[10px] text-slate-400">margin erosion</span>
+                  <span className="text-[10px] text-[#788278]">margin erosion</span>
                 </div>
               </div>
 
               {/* Before vs After Impact Table */}
               <div className="overflow-x-auto -mx-6 rounded-b-xl">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-900/90 text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800">
+                  <thead className="bg-[#F7F6F1]/90 text-[#788278] font-semibold uppercase tracking-wider border-b border-[#E4E1D7]">
                     <tr>
                       <th className="py-3 px-6">Recipe / Dish</th>
                       <th className="py-3 px-3">Selling Price</th>
@@ -449,53 +449,53 @@ export default function PriceImpact() {
                       <th className="py-3 px-6 text-right">Price Adjustment</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                  <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                     {simulationResult.affectedRecipes.map((r) => (
-                      <tr key={r.recipeId} className="hover:bg-slate-800/40 transition-colors">
+                      <tr key={r.recipeId} className="hover:bg-[#F7F6F1] transition-colors">
                         <td className="py-3.5 px-6 font-semibold text-white">
                           <div className="flex items-center gap-1.5">
                             <span>{r.recipeName}</span>
                             {r.isLossMaking && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#F3E3DE] text-[#A85D52] border border-[#EBD4CE]">
                                 LOSS
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-slate-400 font-normal">
+                          <span className="text-[10px] text-[#788278] font-normal">
                             {r.category} · {r.servings} Servings
                           </span>
                         </td>
                         <td className="py-3.5 px-3 font-mono font-bold text-white">
                           ₹{r.sellingPrice.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-3 font-mono text-slate-400">
+                        <td className="py-3.5 px-3 font-mono text-[#788278]">
                           ₹{r.previousCostPerServing.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-3 font-mono font-bold text-amber-400">
+                        <td className="py-3.5 px-3 font-mono font-bold text-[#B77948]">
                           ₹{r.simulatedCostPerServing.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-3 font-mono font-bold text-rose-400">
+                        <td className="py-3.5 px-3 font-mono font-bold text-[#A85D52]">
                           +{r.deltaCostPerServing > 0 ? `₹${r.deltaCostPerServing.toFixed(2)}` : '₹0.00'}
                         </td>
-                        <td className="py-3.5 px-3 font-bold text-slate-300">
+                        <td className="py-3.5 px-3 font-bold text-[#526257]">
                           {r.previousGrossMarginPercent}%
                         </td>
                         <td className="py-3.5 px-3 font-bold text-white">
                           <span
-                            className={r.simulatedGrossMarginPercent < 60 ? 'text-rose-400' : 'text-[#22C55E]'}
+                            className={r.simulatedGrossMarginPercent < 60 ? 'text-[#A85D52]' : 'text-[#66835F]'}
                           >
                             {r.simulatedGrossMarginPercent}%
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-[#22C55E]">
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#66835F]">
                           ₹{r.recommendedSellingPrice.toFixed(2)}
                         </td>
                         <td className="py-3.5 px-6 text-right font-mono font-bold">
                           <span
                             className={`px-2 py-0.5 rounded ${
                               r.requiredPriceIncrease > 0
-                                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                                : 'bg-slate-800 text-slate-400'
+                                ? 'bg-[#F7EEE4] text-[#B77948] border border-[#EAD8C5]'
+                                : 'bg-[#EEECE4] text-[#788278]'
                             }`}
                           >
                             {r.requiredPriceIncrease > 0
@@ -526,18 +526,18 @@ export default function PriceImpact() {
           {summaryData?.monthlyTrends && summaryData.monthlyTrends.length > 0 ? (
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-end gap-4 text-xs">
-                <span className="flex items-center gap-1.5 text-slate-300">
+                <span className="flex items-center gap-1.5 text-[#526257]">
                   <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
                   Price Hikes
                 </span>
-                <span className="flex items-center gap-1.5 text-slate-300">
+                <span className="flex items-center gap-1.5 text-[#526257]">
                   <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
                   Price Cuts
                 </span>
               </div>
 
               {/* Pure SVG Bar Chart */}
-              <div className="h-56 w-full flex items-end justify-between gap-3 px-4 pt-6 pb-2 bg-slate-900/50 rounded-xl border border-slate-800">
+              <div className="h-56 w-full flex items-end justify-between gap-3 px-4 pt-6 pb-2 bg-[#F7F6F1]/50 rounded-xl border border-[#E4E1D7]">
                 {summaryData.monthlyTrends.map((trend) => {
                   const maxCount = Math.max(
                     ...summaryData.monthlyTrends.map((t) => t.totalIncreases + t.totalDecreases),
@@ -552,7 +552,7 @@ export default function PriceImpact() {
                       className="flex-1 flex flex-col items-center justify-end h-full group relative"
                     >
                       {/* Tooltip on Hover */}
-                      <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-950 border border-slate-700 p-1.5 rounded-lg text-[10px] font-mono text-white pointer-events-none z-10 whitespace-nowrap shadow-xl">
+                      <div className="absolute -top-12 opacity-0 group-hover:opacity-100 transition-opacity bg-[#F7F6F1] border border-[#DEDCD2] p-1.5 rounded-lg text-[10px] font-mono text-white pointer-events-none z-10 whitespace-nowrap shadow-xl">
                         <div>Increases: {trend.totalIncreases}</div>
                         <div>Decreases: {trend.totalDecreases}</div>
                       </div>
@@ -573,7 +573,7 @@ export default function PriceImpact() {
                         )}
                       </div>
 
-                      <span className="text-[10px] text-slate-400 font-medium mt-2 truncate w-full text-center">
+                      <span className="text-[10px] text-[#788278] font-medium mt-2 truncate w-full text-center">
                         {trend.label}
                       </span>
                     </div>
@@ -582,7 +582,7 @@ export default function PriceImpact() {
               </div>
             </div>
           ) : (
-            <div className="p-8 text-center text-xs text-slate-500">
+            <div className="p-8 text-center text-xs text-[#8B9187]">
               No historical price trends available yet.
             </div>
           )}
@@ -598,11 +598,11 @@ export default function PriceImpact() {
             {priceHistoryLogs.slice(0, 5).map((log, i) => (
               <div
                 key={i}
-                className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between"
+                className="p-3 rounded-xl bg-[#F7F6F1] border border-[#E4E1D7] flex items-center justify-between"
               >
                 <div>
                   <div className="font-semibold text-white text-xs">{log.ingredientName}</div>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-[#788278]">
                     {new Date(log.effectiveDate).toLocaleDateString()} · {log.reason}
                   </span>
                 </div>
@@ -610,12 +610,12 @@ export default function PriceImpact() {
                 <div className="text-right">
                   <div
                     className={`text-xs font-extrabold ${
-                      log.percentageChange > 0 ? 'text-rose-400' : 'text-[#22C55E]'
+                      log.percentageChange > 0 ? 'text-[#A85D52]' : 'text-[#66835F]'
                     }`}
                   >
                     {log.percentageChange > 0 ? `+${log.percentageChange}%` : `${log.percentageChange}%`}
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[10px] font-mono text-[#788278]">
                     ₹{log.previousPrice} → ₹{log.newPrice}/{log.unit}
                   </span>
                 </div>
@@ -644,7 +644,7 @@ export default function PriceImpact() {
       >
         <div className="overflow-x-auto -mx-6 -my-6">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+            <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-6">Recipe / Dish</th>
                 <th className="py-3 px-4">Trigger Ingredients</th>
@@ -656,19 +656,19 @@ export default function PriceImpact() {
                 <th className="py-3 px-6 text-right">Margin Shift</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
               {filteredRecipes.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="py-8 text-center text-slate-500">
+                  <td colSpan="8" className="py-8 text-center text-[#8B9187]">
                     No affected recipes match your search criteria.
                   </td>
                 </tr>
               ) : (
                 filteredRecipes.map((r) => (
-                  <tr key={r.recipeId} className="hover:bg-slate-800/30 transition-colors">
+                  <tr key={r.recipeId} className="hover:bg-[#EEECE4]/30 transition-colors">
                     <td className="py-3.5 px-6 font-semibold text-white">
                       <div>{r.name}</div>
-                      <span className="text-[10px] text-slate-400 font-normal">
+                      <span className="text-[10px] text-[#788278] font-normal">
                         {r.category} · ₹{r.sellingPrice.toFixed(0)} menu price
                       </span>
                     </td>
@@ -677,29 +677,29 @@ export default function PriceImpact() {
                         {r.affectedByIngredients?.map((ing) => (
                           <span
                             key={ing}
-                            className="px-2 py-0.5 rounded text-[10px] bg-slate-800 border border-slate-700 text-slate-300"
+                            className="px-2 py-0.5 rounded text-[10px] bg-[#EEECE4] border border-[#DEDCD2] text-[#526257]"
                           >
                             {ing}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-slate-400">
+                    <td className="py-3.5 px-4 font-mono text-[#788278]">
                       ₹{r.initialCostPerServing?.toFixed(2) || '0.00'}
                     </td>
                     <td className="py-3.5 px-4 font-mono font-bold text-white">
                       ₹{r.currentCostPerServing?.toFixed(2)}
                     </td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-rose-400">
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#A85D52]">
                       +{r.costIncrease > 0 ? `₹${r.costIncrease.toFixed(2)}` : '₹0.00'}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-400">
+                    <td className="py-3.5 px-4 text-[#788278]">
                       {r.initialGrossMargin || 0}%
                     </td>
                     <td className="py-3.5 px-4 font-bold text-white">
                       {r.currentGrossMargin}%
                     </td>
-                    <td className="py-3.5 px-6 text-right font-mono font-bold text-rose-400">
+                    <td className="py-3.5 px-6 text-right font-mono font-bold text-[#A85D52]">
                       {r.marginDelta || 0}%
                     </td>
                   </tr>
@@ -729,7 +729,7 @@ export default function PriceImpact() {
       >
         <div className="overflow-x-auto -mx-6 -my-6">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+            <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-6">Effective Date</th>
                 <th className="py-3 px-4">Ingredient</th>
@@ -741,17 +741,17 @@ export default function PriceImpact() {
                 <th className="py-3 px-6 text-right">Reason</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
               {filteredHistory.length === 0 ? (
                 <tr>
-                  <td colSpan="8" className="py-8 text-center text-slate-500">
+                  <td colSpan="8" className="py-8 text-center text-[#8B9187]">
                     No price history records match your search filter.
                   </td>
                 </tr>
               ) : (
                 filteredHistory.map((log) => (
-                  <tr key={log._id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3.5 px-6 font-mono text-slate-400">
+                  <tr key={log._id} className="hover:bg-[#EEECE4]/30 transition-colors">
+                    <td className="py-3.5 px-6 font-mono text-[#788278]">
                       {new Date(log.effectiveDate).toLocaleDateString('en-IN', {
                         day: '2-digit',
                         month: 'short',
@@ -761,14 +761,14 @@ export default function PriceImpact() {
                     <td className="py-3.5 px-4 font-semibold text-white">
                       {log.ingredientName}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-slate-400">
+                    <td className="py-3.5 px-4 font-mono text-[#788278]">
                       ₹{log.previousPrice?.toFixed(2)}/{log.unit}
                     </td>
                     <td className="py-3.5 px-4 font-mono font-bold text-white">
                       ₹{log.newPrice?.toFixed(2)}/{log.unit}
                     </td>
                     <td className="py-3.5 px-4 font-mono font-bold">
-                      <span className={log.priceDifference > 0 ? 'text-rose-400' : 'text-[#22C55E]'}>
+                      <span className={log.priceDifference > 0 ? 'text-[#A85D52]' : 'text-[#66835F]'}>
                         {log.priceDifference > 0 ? `+₹${log.priceDifference.toFixed(2)}` : `₹${log.priceDifference.toFixed(2)}`}
                       </span>
                     </td>
@@ -776,17 +776,17 @@ export default function PriceImpact() {
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] ${
                           log.percentageChange > 0
-                            ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                            : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                            ? 'bg-[#F8EEEB] text-[#A85D52] border border-[#EBD4CE]'
+                            : 'bg-[#EAF0E6] text-[#66835F] border border-[#D8E2D3]'
                         }`}
                       >
                         {log.percentageChange > 0 ? `+${log.percentageChange}%` : `${log.percentageChange}%`}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-400 truncate max-w-xs">
+                    <td className="py-3.5 px-4 text-[#788278] truncate max-w-xs">
                       {log.supplier || 'Local Market'}
                     </td>
-                    <td className="py-3.5 px-6 text-right text-slate-400 truncate max-w-xs">
+                    <td className="py-3.5 px-6 text-right text-[#788278] truncate max-w-xs">
                       {log.reason || 'Price adjustment'}
                     </td>
                   </tr>

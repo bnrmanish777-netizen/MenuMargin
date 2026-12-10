@@ -328,51 +328,51 @@ export default function Analytics() {
           <button
             onClick={() => loadAllAnalytics(true)}
             disabled={refreshing}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-slate-600 text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] hover:border-[#D6D8CC] text-[#526257] hover:text-[#26382D] text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
             title="Refresh live metrics"
           >
-            <RefreshCw size={13} className={refreshing ? 'animate-spin text-[#8B5CF6]' : ''} />
+            <RefreshCw size={13} className={refreshing ? 'animate-spin text-[#496B50]' : ''} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
 
           {/* Record Sale Action */}
           <button
             onClick={() => setIsRecordModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] text-white text-xs font-bold shadow-lg shadow-[#8B5CF6]/20 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#314C3B] hover:bg-[#263B2F] text-white text-xs font-bold shadow-lg shadow-[#314C3B]/20 transition-all cursor-pointer"
           >
             <PlusCircle size={15} />
             <span>Record Sale</span>
           </button>
 
           {/* Export Reports Dropdown / Buttons */}
-          <div className="flex items-center bg-slate-900 border border-slate-700/80 rounded-xl p-0.5">
+          <div className="flex items-center bg-[#F7F6F1] border border-[#DEDCD2] rounded-xl p-0.5">
             <button
               onClick={() => handleDownloadReport('profitability', 'pdf')}
               disabled={downloading !== null}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[#526257] hover:text-[#26382D] hover:bg-[#EEECE4] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
               title="Download Executive PDF Summary"
             >
-              <FileText size={13} className="text-rose-400" />
+              <FileText size={13} className="text-[#A85D52]" />
               <span>PDF Report</span>
             </button>
-            <div className="w-[1px] h-4 bg-slate-700" />
+            <div className="w-[1px] h-4 bg-[#E8E6DD]" />
             <button
               onClick={() => handleDownloadReport('profitability', 'csv')}
               disabled={downloading !== null}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[#526257] hover:text-[#26382D] hover:bg-[#EEECE4] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
               title="Download Profitability CSV"
             >
-              <FileSpreadsheet size={13} className="text-emerald-400" />
+              <FileSpreadsheet size={13} className="text-[#66835F]" />
               <span>Profit CSV</span>
             </button>
-            <div className="w-[1px] h-4 bg-slate-700" />
+            <div className="w-[1px] h-4 bg-[#E8E6DD]" />
             <button
               onClick={() => handleDownloadReport('sales', 'csv')}
               disabled={downloading !== null}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[#526257] hover:text-[#26382D] hover:bg-[#EEECE4] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
               title="Download Sales Log CSV"
             >
-              <FileSpreadsheet size={13} className="text-blue-400" />
+              <FileSpreadsheet size={13} className="text-[#64796B]" />
               <span>Sales CSV</span>
             </button>
           </div>
@@ -381,14 +381,14 @@ export default function Analytics() {
 
       {/* Floating Notification Alert */}
       {notification && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm shadow-lg shadow-emerald-500/5 animate-fade-in">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[#EAF0E6] border border-[#D8E2D3] text-emerald-300 text-sm shadow-lg shadow-emerald-500/5 animate-fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 size={18} className="text-[#22C55E]" />
+            <CheckCircle2 size={18} className="text-[#66835F]" />
             <span className="font-semibold">{notification.message}</span>
           </div>
           <button
             onClick={() => setNotification(null)}
-            className="p-1 text-slate-400 hover:text-white rounded-lg"
+            className="p-1 text-[#788278] hover:text-[#26382D] rounded-lg"
           >
             <X size={15} />
           </button>
@@ -397,14 +397,14 @@ export default function Analytics() {
 
       {/* Server Error Alert */}
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-sm">
           <div className="flex items-center gap-2">
-            <AlertCircle size={18} className="text-rose-400" />
+            <AlertCircle size={18} className="text-[#A85D52]" />
             <span>{error}</span>
           </div>
           <button
             onClick={() => loadAllAnalytics(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3E3DE] hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw size={12} />
             Retry
@@ -413,13 +413,13 @@ export default function Analytics() {
       )}
 
       {/* Date Range Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-3.5 rounded-2xl bg-[#151D30] border border-slate-800/80 shadow-md">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-3.5 rounded-2xl bg-white border border-[#E4E1D7] shadow-md">
         <div className="flex items-center gap-2">
-          <Calendar size={15} className="text-[#8B5CF6]" />
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <Calendar size={15} className="text-[#496B50]" />
+          <span className="text-xs font-bold uppercase tracking-wider text-[#788278]">
             Analytics Period:
           </span>
-          <div className="inline-flex rounded-xl bg-slate-900/90 p-1 border border-slate-800">
+          <div className="inline-flex rounded-xl bg-[#F7F6F1]/90 p-1 border border-[#E4E1D7]">
             {[
               { id: 'today', label: 'Today' },
               { id: '7d', label: 'Last 7 Days' },
@@ -433,8 +433,8 @@ export default function Analytics() {
                 onClick={() => setPeriod(p.id)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   period === p.id
-                    ? 'bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/30'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#314C3B] text-white shadow-md shadow-[#314C3B]/30'
+                    : 'text-[#788278] hover:text-[#26382D]'
                 }`}
               >
                 {p.label}
@@ -450,19 +450,19 @@ export default function Analytics() {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+              className="px-2.5 py-1 rounded-lg bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
             />
-            <span className="text-xs text-slate-400">to</span>
+            <span className="text-xs text-[#788278]">to</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+              className="px-2.5 py-1 rounded-lg bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
             />
           </div>
         )}
 
-        <div className="text-xs text-slate-400">
+        <div className="text-xs text-[#788278]">
           Showing sales data from:{' '}
           <span className="text-white font-medium">
             {salesData?.dateRange?.startDate
@@ -562,7 +562,7 @@ export default function Analytics() {
       </div>
 
       {/* Primary Navigation Tabs */}
-      <div className="flex border-b border-slate-800">
+      <div className="flex border-b border-[#E4E1D7]">
         <div className="flex space-x-1 overflow-x-auto pb-1 scrollbar-none">
           {[
             { id: 'matrix', label: 'BCG Menu Engineering', icon: Flame, badge: matrixData?.totalPortionsSold ? `${matrixData.totalPortionsSold} Sold` : null },
@@ -579,18 +579,18 @@ export default function Analytics() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3 rounded-t-xl text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#151D30] text-white border-t-2 border-[#8B5CF6] border-x border-slate-800/80 shadow-md'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/40'
+                    ? 'bg-white text-white border-t-2 border-[#496B50] border-x border-[#E4E1D7] shadow-md'
+                    : 'text-[#788278] hover:text-[#34483B] hover:bg-[#F7F6F1]'
                 }`}
               >
-                <Icon size={14} className={isActive ? 'text-[#8B5CF6]' : 'text-slate-400'} />
+                <Icon size={14} className={isActive ? 'text-[#496B50]' : 'text-[#788278]'} />
                 <span>{tab.label}</span>
                 {tab.badge && (
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                       isActive
-                        ? 'bg-[#8B5CF6]/20 text-[#8B5CF6]'
-                        : 'bg-slate-800 text-slate-400'
+                        ? 'bg-[#314C3B]/20 text-[#496B50]'
+                        : 'bg-[#EEECE4] text-[#788278]'
                     }`}
                   >
                     {tab.badge}
@@ -608,20 +608,20 @@ export default function Analytics() {
       {activeTab === 'matrix' && (
         <div className="space-y-6">
           {/* Informative Header & Strategic Explanation */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-900/20 via-[#151D30] to-slate-900 border border-slate-800 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#EDF1E9] via-[#FFFEFA] to-[#F7F6F1] border border-[#E4E1D7] shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-[#8B5CF6]/20 text-[#8B5CF6] border border-[#8B5CF6]/30 uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-[#314C3B]/20 text-[#496B50] border border-[#496B50]/30 uppercase tracking-wider">
                   Menu Engineering (Kasavana &amp; Smith Matrix)
                 </span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-[#788278]">
                   Grounded in actual dish transactions ({salesData?.summary?.totalPortionsSold || 0} portions)
                 </span>
               </div>
               <h3 className="text-lg font-bold text-white mt-1.5">
                 Popularity vs Profitability Quadrant Analysis
               </h3>
-              <p className="text-xs text-slate-400 max-w-2xl mt-0.5">
+              <p className="text-xs text-[#788278] max-w-2xl mt-0.5">
                 Every dish is evaluated against average menu sales volume (cutoff:{' '}
                 <strong className="text-white">{matrixData?.thresholds?.salesPopularityCutoff || 0} portions</strong>)
                 and standard gross profit margin (benchmark:{' '}
@@ -634,8 +634,8 @@ export default function Analytics() {
                 onClick={() => setSelectedQuadrant('ALL')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   selectedQuadrant === 'ALL'
-                    ? 'bg-[#8B5CF6] text-white shadow-md'
-                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                    ? 'bg-[#314C3B] text-white shadow-md'
+                    : 'bg-[#F7F6F1] text-[#788278] hover:text-[#26382D] border border-[#E4E1D7]'
                 }`}
               >
                 All ({matrixData?.totalRecipesEvaluated || 0})
@@ -644,8 +644,8 @@ export default function Analytics() {
                 onClick={() => setSelectedQuadrant('STAR')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                   selectedQuadrant === 'STAR'
-                    ? 'bg-[#22C55E] text-slate-950 font-extrabold shadow-md'
-                    : 'bg-slate-900 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20'
+                    ? 'bg-[#6E8A68] text-[#26382D] font-extrabold shadow-md'
+                    : 'bg-[#F7F6F1] text-[#66835F] hover:text-emerald-300 border border-emerald-500/20'
                 }`}
               >
                 <span>⭐ Stars</span>
@@ -657,8 +657,8 @@ export default function Analytics() {
                 onClick={() => setSelectedQuadrant('PLOWHORSE')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                   selectedQuadrant === 'PLOWHORSE'
-                    ? 'bg-amber-500 text-slate-950 font-extrabold shadow-md'
-                    : 'bg-slate-900 text-amber-400 hover:text-amber-300 border border-amber-500/20'
+                    ? 'bg-amber-500 text-[#26382D] font-extrabold shadow-md'
+                    : 'bg-[#F7F6F1] text-[#B77948] hover:text-amber-300 border border-amber-500/20'
                 }`}
               >
                 <span>🐎 Plowhorses</span>
@@ -670,12 +670,12 @@ export default function Analytics() {
                 onClick={() => setSelectedQuadrant('PUZZLE')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                   selectedQuadrant === 'PUZZLE'
-                    ? 'bg-purple-500 text-white font-extrabold shadow-md'
-                    : 'bg-slate-900 text-purple-400 hover:text-purple-300 border border-purple-500/20'
+                    ? 'bg-[#496B50] text-white font-extrabold shadow-md'
+                    : 'bg-[#F7F6F1] text-[#496B50] hover:text-[#496B50] border border-[#D8E2D3]'
                 }`}
               >
                 <span>🧩 Puzzles</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-500/20">
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#E8EEE4]">
                   {matrixData?.summary?.puzzlesCount || 0}
                 </span>
               </button>
@@ -684,11 +684,11 @@ export default function Analytics() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                   selectedQuadrant === 'DOG'
                     ? 'bg-rose-500 text-white font-extrabold shadow-md'
-                    : 'bg-slate-900 text-rose-400 hover:text-rose-300 border border-rose-500/20'
+                    : 'bg-[#F7F6F1] text-[#A85D52] hover:text-[#A85D52] border border-[#EBD4CE]'
                 }`}
               >
                 <span>🐕 Dogs</span>
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-500/20">
+                <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#F3E3DE]">
                   {matrixData?.summary?.dogsCount || 0}
                 </span>
               </button>
@@ -701,49 +701,49 @@ export default function Analytics() {
             <div
               className={`p-5 rounded-2xl border transition-all ${
                 selectedQuadrant === 'STAR' || selectedQuadrant === 'ALL'
-                  ? 'bg-gradient-to-br from-emerald-950/20 via-[#151D30] to-slate-900 border-emerald-500/40 shadow-lg shadow-emerald-500/5'
-                  : 'opacity-40 bg-[#151D30] border-slate-800'
+                  ? 'bg-gradient-to-br from-[#EAF0E6] via-[#FFFEFA] to-[#F7F6F1] border-emerald-500/40 shadow-lg shadow-emerald-500/5'
+                  : 'opacity-40 bg-white border-[#E4E1D7]'
               }`}
             >
               <div className="flex items-center justify-between pb-3 border-b border-emerald-500/20">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">⭐</span>
                   <div>
-                    <h4 className="text-sm font-bold text-emerald-400 uppercase tracking-wide">
+                    <h4 className="text-sm font-bold text-[#66835F] uppercase tracking-wide">
                       Stars (High Profit, High Popularity)
                     </h4>
-                    <p className="text-[11px] text-slate-400">High margin &amp; top guest demand</p>
+                    <p className="text-[11px] text-[#788278]">High margin &amp; top guest demand</p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-[#22C55E] border border-emerald-500/30">
+                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-[#66835F] border border-[#D8E2D3]">
                   {matrixData?.summary?.starsCount || 0} Dishes
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-3 font-medium bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
+              <p className="text-xs text-[#526257] mt-3 font-medium bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
                 🎯 <strong>Strategic Action:</strong> Protect recipe consistency, maintain high visibility at prime menu real-estate, never discount.
               </p>
               <div className="mt-4 space-y-2">
                 {matrixData?.recipes?.filter((r) => r.quadrant === 'STAR').length === 0 ? (
-                  <p className="text-xs text-slate-500 italic py-2">No dishes in this quadrant yet.</p>
+                  <p className="text-xs text-[#8B9187] italic py-2">No dishes in this quadrant yet.</p>
                 ) : (
                   matrixData?.recipes
                     ?.filter((r) => r.quadrant === 'STAR')
                     .map((dish) => (
                       <div
                         key={dish.recipeId}
-                        className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] flex items-center justify-between"
                       >
                         <div>
                           <div className="text-xs font-bold text-white">{dish.name}</div>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-[#788278]">
                             {dish.portionsSold} portions sold · ₹{dish.totalRevenue.toFixed(2)} rev
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-extrabold text-[#22C55E]">
+                          <span className="text-xs font-extrabold text-[#66835F]">
                             {dish.grossMarginPercent}% Margin
                           </span>
-                          <div className="text-[10px] text-slate-400">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
+                          <div className="text-[10px] text-[#788278]">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
                         </div>
                       </div>
                     ))
@@ -755,49 +755,49 @@ export default function Analytics() {
             <div
               className={`p-5 rounded-2xl border transition-all ${
                 selectedQuadrant === 'PLOWHORSE' || selectedQuadrant === 'ALL'
-                  ? 'bg-gradient-to-br from-amber-950/20 via-[#151D30] to-slate-900 border-amber-500/40 shadow-lg shadow-amber-500/5'
-                  : 'opacity-40 bg-[#151D30] border-slate-800'
+                  ? 'bg-gradient-to-br from-[#F7EEE4] via-[#FFFEFA] to-[#F7F6F1] border-amber-500/40 shadow-lg shadow-amber-500/5'
+                  : 'opacity-40 bg-white border-[#E4E1D7]'
               }`}
             >
               <div className="flex items-center justify-between pb-3 border-b border-amber-500/20">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🐎</span>
                   <div>
-                    <h4 className="text-sm font-bold text-amber-400 uppercase tracking-wide">
+                    <h4 className="text-sm font-bold text-[#B77948] uppercase tracking-wide">
                       Plowhorses (Low Profit, High Popularity)
                     </h4>
-                    <p className="text-[11px] text-slate-400">Guest favorites with thin profit margins</p>
+                    <p className="text-[11px] text-[#788278]">Guest favorites with thin profit margins</p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-amber-500/20 text-[#B77948] border border-[#EAD8C5]">
                   {matrixData?.summary?.plowhorsesCount || 0} Dishes
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-3 font-medium bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20">
+              <p className="text-xs text-[#526257] mt-3 font-medium bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20">
                 🎯 <strong>Strategic Action:</strong> Carefully increment menu price (+5–8%), portion control expensive raw materials, renegotiate bulk supplier rates.
               </p>
               <div className="mt-4 space-y-2">
                 {matrixData?.recipes?.filter((r) => r.quadrant === 'PLOWHORSE').length === 0 ? (
-                  <p className="text-xs text-slate-500 italic py-2">No dishes in this quadrant yet.</p>
+                  <p className="text-xs text-[#8B9187] italic py-2">No dishes in this quadrant yet.</p>
                 ) : (
                   matrixData?.recipes
                     ?.filter((r) => r.quadrant === 'PLOWHORSE')
                     .map((dish) => (
                       <div
                         key={dish.recipeId}
-                        className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] flex items-center justify-between"
                       >
                         <div>
                           <div className="text-xs font-bold text-white">{dish.name}</div>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-[#788278]">
                             {dish.portionsSold} portions sold · ₹{dish.totalRevenue.toFixed(2)} rev
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-extrabold text-amber-400">
+                          <span className="text-xs font-extrabold text-[#B77948]">
                             {dish.grossMarginPercent}% Margin
                           </span>
-                          <div className="text-[10px] text-slate-400">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
+                          <div className="text-[10px] text-[#788278]">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
                         </div>
                       </div>
                     ))
@@ -809,49 +809,49 @@ export default function Analytics() {
             <div
               className={`p-5 rounded-2xl border transition-all ${
                 selectedQuadrant === 'PUZZLE' || selectedQuadrant === 'ALL'
-                  ? 'bg-gradient-to-br from-purple-950/20 via-[#151D30] to-slate-900 border-purple-500/40 shadow-lg shadow-purple-500/5'
-                  : 'opacity-40 bg-[#151D30] border-slate-800'
+                  ? 'bg-gradient-to-br from-[#EDF1E9] via-[#FFFEFA] to-[#F7F6F1] border-[#496B50]/40 shadow-lg shadow-[#496B50]/5'
+                  : 'opacity-40 bg-white border-[#E4E1D7]'
               }`}
             >
-              <div className="flex items-center justify-between pb-3 border-b border-purple-500/20">
+              <div className="flex items-center justify-between pb-3 border-b border-[#D8E2D3]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🧩</span>
                   <div>
-                    <h4 className="text-sm font-bold text-purple-400 uppercase tracking-wide">
+                    <h4 className="text-sm font-bold text-[#496B50] uppercase tracking-wide">
                       Puzzles (High Profit, Low Popularity)
                     </h4>
-                    <p className="text-[11px] text-slate-400">High gross margin but slow sales rate</p>
+                    <p className="text-[11px] text-[#788278]">High gross margin but slow sales rate</p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-[#E8EEE4] text-[#496B50] border border-[#D8E2D3]">
                   {matrixData?.summary?.puzzlesCount || 0} Dishes
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-3 font-medium bg-purple-500/10 p-2.5 rounded-xl border border-purple-500/20">
+              <p className="text-xs text-[#526257] mt-3 font-medium bg-[#EDF1E9] p-2.5 rounded-xl border border-[#D8E2D3]">
                 🎯 <strong>Strategic Action:</strong> Increase menu prominence, train floor servers to recommend, bundle into chef combos, test modest promo discount.
               </p>
               <div className="mt-4 space-y-2">
                 {matrixData?.recipes?.filter((r) => r.quadrant === 'PUZZLE').length === 0 ? (
-                  <p className="text-xs text-slate-500 italic py-2">No dishes in this quadrant yet.</p>
+                  <p className="text-xs text-[#8B9187] italic py-2">No dishes in this quadrant yet.</p>
                 ) : (
                   matrixData?.recipes
                     ?.filter((r) => r.quadrant === 'PUZZLE')
                     .map((dish) => (
                       <div
                         key={dish.recipeId}
-                        className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] flex items-center justify-between"
                       >
                         <div>
                           <div className="text-xs font-bold text-white">{dish.name}</div>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-[#788278]">
                             {dish.portionsSold} portions sold · ₹{dish.totalRevenue.toFixed(2)} rev
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-extrabold text-[#8B5CF6]">
+                          <span className="text-xs font-extrabold text-[#496B50]">
                             {dish.grossMarginPercent}% Margin
                           </span>
-                          <div className="text-[10px] text-slate-400">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
+                          <div className="text-[10px] text-[#788278]">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
                         </div>
                       </div>
                     ))
@@ -863,49 +863,49 @@ export default function Analytics() {
             <div
               className={`p-5 rounded-2xl border transition-all ${
                 selectedQuadrant === 'DOG' || selectedQuadrant === 'ALL'
-                  ? 'bg-gradient-to-br from-rose-950/20 via-[#151D30] to-slate-900 border-rose-500/40 shadow-lg shadow-rose-500/5'
-                  : 'opacity-40 bg-[#151D30] border-slate-800'
+                  ? 'bg-gradient-to-br from-[#F8EEEB] via-[#FFFEFA] to-[#F7F6F1] border-rose-500/40 shadow-lg shadow-rose-500/5'
+                  : 'opacity-40 bg-white border-[#E4E1D7]'
               }`}
             >
-              <div className="flex items-center justify-between pb-3 border-b border-rose-500/20">
+              <div className="flex items-center justify-between pb-3 border-b border-[#EBD4CE]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🐕</span>
                   <div>
-                    <h4 className="text-sm font-bold text-rose-400 uppercase tracking-wide">
+                    <h4 className="text-sm font-bold text-[#A85D52] uppercase tracking-wide">
                       Dogs (Low Profit, Low Popularity)
                     </h4>
-                    <p className="text-[11px] text-slate-400">Underperforming in both volume &amp; profitability</p>
+                    <p className="text-[11px] text-[#788278]">Underperforming in both volume &amp; profitability</p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                <span className="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-[#F3E3DE] text-[#A85D52] border border-[#EBD4CE]">
                   {matrixData?.summary?.dogsCount || 0} Dishes
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-3 font-medium bg-rose-500/10 p-2.5 rounded-xl border border-rose-500/20">
+              <p className="text-xs text-[#526257] mt-3 font-medium bg-[#F8EEEB] p-2.5 rounded-xl border border-[#EBD4CE]">
                 🎯 <strong>Strategic Action:</strong> Reformulate recipe to reduce raw cost, increase price to reach 65%+ margin, or retire dish from the menu.
               </p>
               <div className="mt-4 space-y-2">
                 {matrixData?.recipes?.filter((r) => r.quadrant === 'DOG').length === 0 ? (
-                  <p className="text-xs text-slate-500 italic py-2">No dishes in this quadrant yet.</p>
+                  <p className="text-xs text-[#8B9187] italic py-2">No dishes in this quadrant yet.</p>
                 ) : (
                   matrixData?.recipes
                     ?.filter((r) => r.quadrant === 'DOG')
                     .map((dish) => (
                       <div
                         key={dish.recipeId}
-                        className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between"
+                        className="p-3 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] flex items-center justify-between"
                       >
                         <div>
                           <div className="text-xs font-bold text-white">{dish.name}</div>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-[#788278]">
                             {dish.portionsSold} portions sold · ₹{dish.totalRevenue.toFixed(2)} rev
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-extrabold text-rose-400">
+                          <span className="text-xs font-extrabold text-[#A85D52]">
                             {dish.grossMarginPercent}% Margin
                           </span>
-                          <div className="text-[10px] text-slate-400">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
+                          <div className="text-[10px] text-[#788278]">₹{dish.profitPerPortion.toFixed(2)} profit/unit</div>
                         </div>
                       </div>
                     ))
@@ -922,7 +922,7 @@ export default function Analytics() {
           >
             <div className="overflow-x-auto -mx-6 -my-6">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+                <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-6">Recipe / Dish</th>
                     <th className="py-3 px-4">Quadrant</th>
@@ -934,22 +934,22 @@ export default function Analytics() {
                     <th className="py-3 px-6">Strategic Recommendation</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                   {filteredMatrixDishes.map((r) => {
                     const badgeStyles =
                       r.quadrant === 'STAR'
-                        ? 'bg-emerald-500/15 text-[#22C55E] border-emerald-500/30'
+                        ? 'bg-[#EAF0E6] text-[#66835F] border-[#D8E2D3]'
                         : r.quadrant === 'PLOWHORSE'
-                        ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+                        ? 'bg-[#F7EEE4] text-[#B77948] border-[#EAD8C5]'
                         : r.quadrant === 'PUZZLE'
-                        ? 'bg-purple-500/15 text-[#8B5CF6] border-purple-500/30'
-                        : 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+                        ? 'bg-[#EDF1E9] text-[#496B50] border-[#D8E2D3]'
+                        : 'bg-[#F8EEEB] text-[#A85D52] border-[#EBD4CE]';
 
                     return (
-                      <tr key={r.recipeId} className="hover:bg-slate-800/30 transition-colors">
+                      <tr key={r.recipeId} className="hover:bg-[#EEECE4]/30 transition-colors">
                         <td className="py-3.5 px-6 font-semibold text-white">
                           <div>{r.name}</div>
-                          <span className="text-[10px] text-slate-400 font-normal">
+                          <span className="text-[10px] text-[#788278] font-normal">
                             {r.category}
                           </span>
                         </td>
@@ -964,7 +964,7 @@ export default function Analytics() {
                           {r.portionsSold}
                         </td>
                         <td className="py-3.5 px-4 font-mono">₹{r.sellingPrice.toFixed(2)}</td>
-                        <td className="py-3.5 px-4 font-mono text-amber-400">
+                        <td className="py-3.5 px-4 font-mono text-[#B77948]">
                           ₹{r.costPerServing.toFixed(2)}
                         </td>
                         <td className="py-3.5 px-4 font-bold text-white">
@@ -973,7 +973,7 @@ export default function Analytics() {
                         <td className="py-3.5 px-4 font-mono font-semibold text-white">
                           ₹{r.totalRevenue.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-6 text-slate-300 font-medium max-w-xs">
+                        <td className="py-3.5 px-6 text-[#526257] font-medium max-w-xs">
                           {r.actionRecommendation}
                         </td>
                       </tr>
@@ -992,30 +992,30 @@ export default function Analytics() {
       {activeTab === 'profitability' && (
         <div className="space-y-6">
           {/* Filter and Search Controls */}
-          <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7] flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
               {/* Search Box */}
               <div className="relative flex-1 sm:w-64">
                 <Search
                   size={14}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#788278]"
                 />
                 <input
                   type="text"
                   placeholder="Search recipes..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white placeholder-[#9A9E93] focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
               {/* Status Filter */}
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-slate-400">Status:</span>
+                <span className="text-xs text-[#788278]">Status:</span>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="px-2.5 py-1.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
                 >
                   <option value="All">All Statuses</option>
                   <option value="High Margin">High Margin (≥70%)</option>
@@ -1027,11 +1027,11 @@ export default function Analytics() {
 
               {/* Category Filter */}
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-slate-400">Category:</span>
+                <span className="text-xs text-[#788278]">Category:</span>
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="px-2.5 py-1.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
                 >
                   {categories.map((c) => (
                     <option key={c} value={c}>
@@ -1044,11 +1044,11 @@ export default function Analytics() {
 
             {/* Sort Order Selector */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400">Sort By:</span>
+              <span className="text-xs text-[#788278]">Sort By:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                className="px-2.5 py-1.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
               >
                 <option value="marginDesc">Highest Margin %</option>
                 <option value="marginAsc">Lowest Margin %</option>
@@ -1061,26 +1061,26 @@ export default function Analytics() {
           {/* Status Count Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
-              <span className="text-xs font-semibold text-emerald-400">High Margin (≥70%)</span>
-              <span className="text-sm font-extrabold text-[#22C55E]">
+              <span className="text-xs font-semibold text-[#66835F]">High Margin (≥70%)</span>
+              <span className="text-sm font-extrabold text-[#66835F]">
                 {profitabilityData?.statusCounts?.highMargin || 0}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-between">
-              <span className="text-xs font-semibold text-blue-400">Moderate (60–70%)</span>
-              <span className="text-sm font-extrabold text-blue-400">
+            <div className="p-3 rounded-xl bg-[#F0F1EB] border border-[#DCE1D7] flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#64796B]">Moderate (60–70%)</span>
+              <span className="text-sm font-extrabold text-[#64796B]">
                 {profitabilityData?.statusCounts?.moderateMargin || 0}
               </span>
             </div>
             <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-between">
-              <span className="text-xs font-semibold text-amber-400">Low Margin (&lt;60%)</span>
-              <span className="text-sm font-extrabold text-amber-400">
+              <span className="text-xs font-semibold text-[#B77948]">Low Margin (&lt;60%)</span>
+              <span className="text-sm font-extrabold text-[#B77948]">
                 {profitabilityData?.statusCounts?.lowMargin || 0}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-between">
-              <span className="text-xs font-semibold text-rose-400">Loss Making (&lt;0%)</span>
-              <span className="text-sm font-extrabold text-rose-400">
+            <div className="p-3 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#A85D52]">Loss Making (&lt;0%)</span>
+              <span className="text-sm font-extrabold text-[#A85D52]">
                 {profitabilityData?.statusCounts?.lossMaking || 0}
               </span>
             </div>
@@ -1094,7 +1094,7 @@ export default function Analytics() {
           >
             <div className="overflow-x-auto -mx-6 -my-6">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+                <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-6">Recipe</th>
                     <th className="py-3 px-4">Portions</th>
@@ -1107,22 +1107,22 @@ export default function Analytics() {
                     <th className="py-3 px-6">Target Selling Price (70%)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                   {profitabilityData?.recipes?.map((r) => {
                     const statusBadge =
                       r.status === 'High Margin'
-                        ? 'bg-emerald-500/15 text-[#22C55E] border-emerald-500/30'
+                        ? 'bg-[#EAF0E6] text-[#66835F] border-[#D8E2D3]'
                         : r.status === 'Moderate Margin'
-                        ? 'bg-blue-500/15 text-blue-400 border-blue-500/30'
+                        ? 'bg-[#F0F1EB] text-[#64796B] border-[#DCE1D7]'
                         : r.status === 'Low Margin'
-                        ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
-                        : 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+                        ? 'bg-[#F7EEE4] text-[#B77948] border-[#EAD8C5]'
+                        : 'bg-[#F8EEEB] text-[#A85D52] border-[#EBD4CE]';
 
                     return (
-                      <tr key={r.recipeId} className="hover:bg-slate-800/30 transition-colors">
+                      <tr key={r.recipeId} className="hover:bg-[#EEECE4]/30 transition-colors">
                         <td className="py-3.5 px-6 font-semibold text-white">
                           <div>{r.name}</div>
-                          <span className="text-[10px] text-slate-400 font-normal">
+                          <span className="text-[10px] text-[#788278] font-normal">
                             {r.category}
                           </span>
                         </td>
@@ -1130,13 +1130,13 @@ export default function Analytics() {
                         <td className="py-3.5 px-4 font-mono font-bold text-white">
                           ₹{r.sellingPrice.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-semibold text-amber-400">
+                        <td className="py-3.5 px-4 font-mono font-semibold text-[#B77948]">
                           ₹{r.costPerServing.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-4 font-mono font-bold text-[#22C55E]">
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#66835F]">
                           ₹{r.grossProfit.toFixed(2)}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-slate-400">
+                        <td className="py-3.5 px-4 font-mono text-[#788278]">
                           {r.foodCostPercent}%
                         </td>
                         <td className="py-3.5 px-4">
@@ -1155,7 +1155,7 @@ export default function Analytics() {
                               ₹{r.recommendedSellingPrice.toFixed(2)}
                             </span>
                             {r.recommendedSellingPrice > r.sellingPrice && (
-                              <span className="text-[10px] text-amber-400 font-semibold">
+                              <span className="text-[10px] text-[#B77948] font-semibold">
                                 (+₹{(r.recommendedSellingPrice - r.sellingPrice).toFixed(0)})
                               </span>
                             )}
@@ -1178,50 +1178,50 @@ export default function Analytics() {
         <div className="space-y-6">
           {/* Sales Performance Summary KPI Banner */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Total Revenue
               </span>
               <p className="text-2xl font-black text-white mt-1">
                 ₹{salesData?.summary?.totalRevenue?.toLocaleString('en-IN') || '0'}
               </p>
-              <span className="text-[11px] text-emerald-400 font-medium">Recorded dish sales</span>
+              <span className="text-[11px] text-[#66835F] font-medium">Recorded dish sales</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Cost of Goods Sold (COGS)
               </span>
-              <p className="text-2xl font-black text-amber-400 mt-1">
+              <p className="text-2xl font-black text-[#B77948] mt-1">
                 ₹{salesData?.summary?.totalCost?.toLocaleString('en-IN') || '0'}
               </p>
-              <span className="text-[11px] text-slate-400 font-medium">Raw ingredient prep cost</span>
+              <span className="text-[11px] text-[#788278] font-medium">Raw ingredient prep cost</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Gross Profit Realized
               </span>
-              <p className="text-2xl font-black text-[#22C55E] mt-1">
+              <p className="text-2xl font-black text-[#66835F] mt-1">
                 ₹{salesData?.summary?.totalGrossProfit?.toLocaleString('en-IN') || '0'}
               </p>
-              <span className="text-[11px] text-emerald-400 font-medium">Net dish contribution</span>
+              <span className="text-[11px] text-[#66835F] font-medium">Net dish contribution</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Overall Sales Margin
               </span>
-              <p className="text-2xl font-black text-[#8B5CF6] mt-1">
+              <p className="text-2xl font-black text-[#496B50] mt-1">
                 {salesData?.summary?.overallGrossMarginPercent || 0}%
               </p>
-              <span className="text-[11px] text-slate-400 font-medium">Weighted realized margin</span>
+              <span className="text-[11px] text-[#788278] font-medium">Weighted realized margin</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Portions Served
               </span>
               <p className="text-2xl font-black text-white mt-1">
                 {salesData?.summary?.totalPortionsSold || 0}
               </p>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-[11px] text-[#788278] font-medium">
                 across {salesData?.summary?.totalTransactions || 0} orders
               </span>
             </div>
@@ -1237,7 +1237,7 @@ export default function Analytics() {
             >
               <div className="p-4">
                 {salesData?.byRecipe?.length === 0 ? (
-                  <p className="text-xs text-slate-500 italic text-center py-8">
+                  <p className="text-xs text-[#8B9187] italic text-center py-8">
                     No sales recorded for this period.
                   </p>
                 ) : (
@@ -1251,17 +1251,17 @@ export default function Analytics() {
                         <div key={dish.recipeId} className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-bold text-white">{dish.recipeName}</span>
-                            <span className="text-slate-400 font-mono">
+                            <span className="text-[#788278] font-mono">
                               ₹{dish.totalRevenue.toFixed(0)} Rev ·{' '}
-                              <strong className="text-[#22C55E]">
+                              <strong className="text-[#66835F]">
                                 ₹{dish.grossProfit.toFixed(0)} Profit
                               </strong>
                             </span>
                           </div>
-                          <div className="w-full h-3 rounded-full bg-slate-900 overflow-hidden flex">
+                          <div className="w-full h-3 rounded-full bg-[#F7F6F1] overflow-hidden flex">
                             <div
                               style={{ width: `${revPct}%` }}
-                              className="h-full bg-gradient-to-r from-[#8B5CF6] to-emerald-400 rounded-full"
+                              className="h-full bg-gradient-to-r from-[#314C3B] to-emerald-400 rounded-full"
                               title={`Revenue: ₹${dish.totalRevenue}`}
                             />
                           </div>
@@ -1281,7 +1281,7 @@ export default function Analytics() {
             >
               <div className="p-4">
                 {salesData?.byRecipe?.length === 0 ? (
-                  <p className="text-xs text-slate-500 italic text-center py-8">
+                  <p className="text-xs text-[#8B9187] italic text-center py-8">
                     No sales recorded for this period.
                   </p>
                 ) : (
@@ -1293,17 +1293,17 @@ export default function Analytics() {
                       return (
                         <div key={dish.recipeId} className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-slate-300">
+                            <span className="font-semibold text-[#526257]">
                               {dish.recipeName} ({dish.category})
                             </span>
                             <span className="font-bold text-white">
                               {dish.quantitySold} portions ({sharePct}%)
                             </span>
                           </div>
-                          <div className="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+                          <div className="w-full h-2 rounded-full bg-[#F7F6F1] overflow-hidden">
                             <div
                               style={{ width: `${sharePct}%` }}
-                              className="h-full bg-[#8B5CF6] rounded-full"
+                              className="h-full bg-[#314C3B] rounded-full"
                             />
                           </div>
                         </div>
@@ -1323,7 +1323,7 @@ export default function Analytics() {
             action={
               <button
                 onClick={() => setIsRecordModalOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B5CF6]/20 hover:bg-[#8B5CF6]/30 text-[#8B5CF6] text-xs font-bold transition-all cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#314C3B]/20 hover:bg-[#314C3B]/30 text-[#496B50] text-xs font-bold transition-all cursor-pointer"
               >
                 <PlusCircle size={13} />
                 Record Transaction
@@ -1332,7 +1332,7 @@ export default function Analytics() {
           >
             <div className="overflow-x-auto -mx-6 -my-6">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+                <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-6">Date &amp; Time</th>
                     <th className="py-3 px-4">Dish</th>
@@ -1344,10 +1344,10 @@ export default function Analytics() {
                     <th className="py-3 px-6">Margin %</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                   {salesData?.recentSales?.map((sale) => (
-                    <tr key={sale._id} className="hover:bg-slate-800/30 transition-colors">
-                      <td className="py-3 px-6 text-slate-400 font-mono">
+                    <tr key={sale._id} className="hover:bg-[#EEECE4]/30 transition-colors">
+                      <td className="py-3 px-6 text-[#788278] font-mono">
                         {new Date(sale.saleDate).toLocaleDateString('en-IN', {
                           month: 'short',
                           day: 'numeric',
@@ -1357,7 +1357,7 @@ export default function Analytics() {
                       <td className="py-3 px-4 font-semibold text-white">
                         <div>{sale.recipeName}</div>
                         {sale.notes && (
-                          <span className="text-[10px] text-slate-500 font-normal">
+                          <span className="text-[10px] text-[#8B9187] font-normal">
                             {sale.notes}
                           </span>
                         )}
@@ -1369,14 +1369,14 @@ export default function Analytics() {
                       <td className="py-3 px-4 font-mono font-semibold text-white">
                         ₹{sale.totalRevenue.toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 font-mono text-amber-400">
+                      <td className="py-3 px-4 font-mono text-[#B77948]">
                         ₹{sale.totalCost.toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 font-mono font-bold text-[#22C55E]">
+                      <td className="py-3 px-4 font-mono font-bold text-[#66835F]">
                         ₹{sale.grossProfit.toFixed(2)}
                       </td>
                       <td className="py-3 px-6">
-                        <span className="font-extrabold text-[#22C55E]">
+                        <span className="font-extrabold text-[#66835F]">
                           {sale.grossMarginPercent}%
                         </span>
                       </td>
@@ -1396,34 +1396,34 @@ export default function Analytics() {
         <div className="space-y-6">
           {/* Summary Banner */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Total Raw Material Spend
               </span>
-              <p className="text-2xl font-black text-amber-400 mt-1">
+              <p className="text-2xl font-black text-[#B77948] mt-1">
                 ₹{ingredientSpendingData?.totalWholesaleSpend?.toLocaleString('en-IN') || '0'}
               </p>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-[11px] text-[#788278] font-medium">
                 Derived directly from dish sales grammages
               </span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Ingredients Consumed
               </span>
               <p className="text-2xl font-black text-white mt-1">
                 {ingredientSpendingData?.totalIngredientsCount || 0}
               </p>
-              <span className="text-[11px] text-slate-400 font-medium">Active pantry items used</span>
+              <span className="text-[11px] text-[#788278] font-medium">Active pantry items used</span>
             </div>
-            <div className="p-4 rounded-2xl bg-[#151D30] border border-slate-800">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 rounded-2xl bg-white border border-[#E4E1D7]">
+              <span className="text-[11px] font-bold text-[#788278] uppercase tracking-wider block">
                 Top Raw Material Cost Driver
               </span>
-              <p className="text-2xl font-black text-[#8B5CF6] mt-1">
+              <p className="text-2xl font-black text-[#496B50] mt-1">
                 {ingredientSpendingData?.ingredients?.[0]?.name || 'N/A'}
               </p>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-[11px] text-[#788278] font-medium">
                 ₹{ingredientSpendingData?.ingredients?.[0]?.totalCost?.toFixed(2) || '0.00'} total spend
               </span>
             </div>
@@ -1437,7 +1437,7 @@ export default function Analytics() {
           >
             <div className="overflow-x-auto -mx-6 -my-6">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+                <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-6">Ingredient</th>
                     <th className="py-3 px-4">Category</th>
@@ -1447,29 +1447,29 @@ export default function Analytics() {
                     <th className="py-3 px-6">Cost Share of Total Spend</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                   {ingredientSpendingData?.ingredients?.map((item) => (
-                    <tr key={item.ingredientId} className="hover:bg-slate-800/30 transition-colors">
+                    <tr key={item.ingredientId} className="hover:bg-[#EEECE4]/30 transition-colors">
                       <td className="py-3.5 px-6 font-semibold text-white">{item.name}</td>
-                      <td className="py-3.5 px-4 text-slate-400">{item.category}</td>
+                      <td className="py-3.5 px-4 text-[#788278]">{item.category}</td>
                       <td className="py-3.5 px-4 font-mono font-bold text-white">
                         {item.totalQuantityConsumed} {item.unit}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-slate-400">
+                      <td className="py-3.5 px-4 font-mono text-[#788278]">
                         ₹{item.pricePerBaseUnit.toFixed(2)} / {item.unit}
                       </td>
-                      <td className="py-3.5 px-4 font-mono font-extrabold text-amber-400">
+                      <td className="py-3.5 px-4 font-mono font-extrabold text-[#B77948]">
                         ₹{item.totalCost.toFixed(2)}
                       </td>
                       <td className="py-3.5 px-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-28 h-2 rounded-full bg-slate-900 overflow-hidden">
+                          <div className="w-28 h-2 rounded-full bg-[#F7F6F1] overflow-hidden">
                             <div
                               style={{ width: `${item.percentageOfTotalSpend}%` }}
                               className="h-full bg-amber-400 rounded-full"
                             />
                           </div>
-                          <span className="font-bold text-slate-300 font-mono">
+                          <span className="font-bold text-[#526257] font-mono">
                             {item.percentageOfTotalSpend}%
                           </span>
                         </div>
@@ -1494,14 +1494,14 @@ export default function Analytics() {
           badge="Core Innovation"
           action={
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400 hidden sm:inline">Select Dish:</span>
+              <span className="text-xs text-[#788278] hidden sm:inline">Select Dish:</span>
               <select
                 value={selectedRecipeId}
                 onChange={(e) => {
                   setSelectedRecipeId(e.target.value);
                   loadSensitivity(e.target.value, targetMargin);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                className="px-3 py-1.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
               >
                 {recipesList.map((r) => (
                   <option key={r._id} value={r._id}>
@@ -1513,17 +1513,17 @@ export default function Analytics() {
           }
         >
           {loadingSensitivity ? (
-            <div className="h-48 rounded-xl bg-slate-900/40 animate-pulse" />
+            <div className="h-48 rounded-xl bg-[#F7F6F1] animate-pulse" />
           ) : !sensitivityData ? (
-            <div className="p-8 text-center text-slate-500 text-sm">
+            <div className="p-8 text-center text-[#8B9187] text-sm">
               Please select a recipe to perform sensitivity analysis.
             </div>
           ) : (
             <div className="space-y-6">
               {/* Top Cost Drivers Banner */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-[#8B5CF6]/15 via-purple-500/10 to-transparent border border-[#8B5CF6]/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="p-4 rounded-xl bg-gradient-to-r from-[#314C3B]/15 via-[#EDF1E9] to-transparent border border-[#496B50]/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[11px] font-bold text-[#8B5CF6] uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-[#496B50] uppercase tracking-wider block">
                     Top Financial Exposure Drivers
                   </span>
                   <p className="text-sm font-semibold text-white mt-0.5">
@@ -1535,30 +1535,30 @@ export default function Analytics() {
                   {sensitivityData.topCostDrivers?.map((driver) => (
                     <span
                       key={driver.name}
-                      className="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700/80 text-white flex items-center gap-1.5"
+                      className="px-3 py-1 rounded-lg text-xs font-semibold bg-[#F7F6F1]/80 border border-[#DEDCD2] text-white flex items-center gap-1.5"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6]" />
-                      {driver.name}: <strong className="text-amber-400">{driver.share}</strong>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#314C3B]" />
+                      {driver.name}: <strong className="text-[#B77948]">{driver.share}</strong>
                     </span>
                   ))}
                 </div>
               </div>
 
               {/* Simulation Controls */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#F7F6F1]/50 border border-[#E4E1D7]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-slate-300">
+                  <span className="text-xs font-medium text-[#526257]">
                     Wholesale Price Surge Scenario:
                   </span>
-                  <div className="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
+                  <div className="inline-flex rounded-lg bg-[#EEECE4] p-0.5 border border-[#DEDCD2]">
                     {[10, 25, 50].map((pct) => (
                       <button
                         key={pct}
                         onClick={() => setHikePercentage(pct)}
                         className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
                           hikePercentage === pct
-                            ? 'bg-[#8B5CF6] text-white shadow-sm'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-[#314C3B] text-white shadow-sm'
+                            : 'text-[#788278] hover:text-[#26382D]'
                         }`}
                       >
                         +{pct}% Hike
@@ -1568,7 +1568,7 @@ export default function Analytics() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-slate-300">Target Gross Margin:</span>
+                  <span className="text-xs font-medium text-[#526257]">Target Gross Margin:</span>
                   <select
                     value={targetMargin}
                     onChange={(e) => {
@@ -1576,7 +1576,7 @@ export default function Analytics() {
                       setTargetMargin(val);
                       if (selectedRecipeId) loadSensitivity(selectedRecipeId, val);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white"
+                    className="px-2.5 py-1 rounded-lg bg-[#EEECE4] border border-[#DEDCD2] text-xs text-white"
                   >
                     <option value={65}>65% Margin</option>
                     <option value={70}>70% Margin</option>
@@ -1589,7 +1589,7 @@ export default function Analytics() {
               {/* Sensitivity Impact Table */}
               <div className="overflow-x-auto -mx-6">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+                  <thead className="bg-[#F7F6F1]/80 border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
                     <tr>
                       <th className="py-3 px-6">Ingredient</th>
                       <th className="py-3 px-4">Cost Share of Dish</th>
@@ -1601,7 +1601,7 @@ export default function Analytics() {
                       <th className="py-3 px-6">Suggested Menu Price</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                  <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                     {sensitivityData.ingredientsSensitivity?.map((item) => {
                       const scenario =
                         item.scenarios.find((s) => s.hikePercentage === hikePercentage) ||
@@ -1609,16 +1609,16 @@ export default function Analytics() {
 
                       const rankBadge =
                         item.sensitivityRank === 'HIGH'
-                          ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+                          ? 'bg-[#F8EEEB] text-[#A85D52] border-[#EBD4CE]'
                           : item.sensitivityRank === 'MEDIUM'
-                          ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
-                          : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+                          ? 'bg-[#F7EEE4] text-[#B77948] border-[#EAD8C5]'
+                          : 'bg-[#EAF0E6] text-[#66835F] border-[#D8E2D3]';
 
                       return (
-                        <tr key={item.ingredientId} className="hover:bg-slate-800/30 transition-colors">
+                        <tr key={item.ingredientId} className="hover:bg-[#EEECE4]/30 transition-colors">
                           <td className="py-3 px-6 font-semibold text-white">
                             <div>{item.name}</div>
-                            <span className="text-[10px] text-slate-500 font-normal">
+                            <span className="text-[10px] text-[#8B9187] font-normal">
                               {item.quantityUsed} {item.recipeUnit} @ ₹{item.currentPricePerUnit}/{item.unit}
                             </span>
                           </td>
@@ -1634,19 +1634,19 @@ export default function Analytics() {
                               {item.sensitivityRank}
                             </span>
                           </td>
-                          <td className="py-3 px-4 font-mono text-slate-400">
+                          <td className="py-3 px-4 font-mono text-[#788278]">
                             ₹{item.currentCost.toFixed(2)}
                           </td>
-                          <td className="py-3 px-4 font-mono font-bold text-amber-400">
+                          <td className="py-3 px-4 font-mono font-bold text-[#B77948]">
                             ₹{scenario.simulatedPrice.toFixed(2)}
                           </td>
                           <td className="py-3 px-4 font-bold text-white">
                             {scenario.newMarginPercent}%
                           </td>
-                          <td className="py-3 px-4 font-semibold text-rose-400">
+                          <td className="py-3 px-4 font-semibold text-[#A85D52]">
                             -{scenario.marginDrop}%
                           </td>
-                          <td className="py-3 px-6 font-bold text-[#22C55E]">
+                          <td className="py-3 px-6 font-bold text-[#66835F]">
                             ₹{scenario.suggestedSellingPrice.toFixed(2)}
                           </td>
                         </tr>
@@ -1665,21 +1665,21 @@ export default function Analytics() {
           ========================================================================= */}
       {isRecordModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-lg rounded-2xl bg-[#151D30] border border-slate-700/80 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#DEDCD2] shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-900/60">
+            <div className="flex items-center justify-between p-5 border-b border-[#E4E1D7] bg-[#F7F6F1]">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 flex items-center justify-center text-[#8B5CF6]">
+                <div className="w-9 h-9 rounded-xl bg-[#314C3B]/20 border border-[#496B50]/30 flex items-center justify-center text-[#496B50]">
                   <ShoppingBag size={18} />
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-white">Record Dish Sale</h3>
-                  <p className="text-xs text-slate-400">Log customer orders for menu intelligence</p>
+                  <p className="text-xs text-[#788278]">Log customer orders for menu intelligence</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsRecordModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-[#788278] hover:text-[#26382D] hover:bg-[#EEECE4] transition-colors"
               >
                 <X size={18} />
               </button>
@@ -1689,14 +1689,14 @@ export default function Analytics() {
             <form onSubmit={handleRecordSaleSubmit} className="p-6 space-y-4">
               {/* Recipe Selector */}
               <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[#526257] uppercase tracking-wider mb-1.5">
                   Select Dish / Recipe *
                 </label>
                 <select
                   required
                   value={saleForm.recipeId}
                   onChange={(e) => handleRecipeChangeInModal(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                 >
                   {recipesList.map((r) => (
                     <option key={r._id} value={r._id}>
@@ -1709,7 +1709,7 @@ export default function Analytics() {
               {/* Quantity and Unit Price */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-[#526257] uppercase tracking-wider mb-1.5">
                     Quantity Sold (Portions) *
                   </label>
                   <input
@@ -1721,11 +1721,11 @@ export default function Analytics() {
                     onChange={(e) =>
                       setSaleForm({ ...saleForm, quantitySold: Math.max(1, parseInt(e.target.value, 10) || 1) })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-[#526257] uppercase tracking-wider mb-1.5">
                     Unit Price (₹)
                   </label>
                   <input
@@ -1735,7 +1735,7 @@ export default function Analytics() {
                     value={saleForm.unitPrice}
                     onChange={(e) => setSaleForm({ ...saleForm, unitPrice: e.target.value })}
                     placeholder={selectedModalRecipe ? `${selectedModalRecipe.sellingPrice}` : '0.00'}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
               </div>
@@ -1743,18 +1743,18 @@ export default function Analytics() {
               {/* Date and Notes */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-[#526257] uppercase tracking-wider mb-1.5">
                     Sale Date
                   </label>
                   <input
                     type="date"
                     value={saleForm.saleDate}
                     onChange={(e) => setSaleForm({ ...saleForm, saleDate: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-[#526257] uppercase tracking-wider mb-1.5">
                     Service Notes
                   </label>
                   <input
@@ -1762,33 +1762,33 @@ export default function Analytics() {
                     placeholder="e.g. Lunch rush, Zomato"
                     value={saleForm.notes}
                     onChange={(e) => setSaleForm({ ...saleForm, notes: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
               </div>
 
               {/* Real-time Financial Impact Calculation Box */}
               {modalPreview && (
-                <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                <div className="p-4 rounded-xl bg-[#F7F6F1]/90 border border-[#E4E1D7] space-y-2">
+                  <span className="text-[10px] font-bold text-[#788278] uppercase tracking-wider block">
                     Calculated Transaction Impact
                   </span>
                   <div className="grid grid-cols-4 gap-2 text-center">
                     <div>
-                      <span className="text-[10px] text-slate-400">Revenue</span>
+                      <span className="text-[10px] text-[#788278]">Revenue</span>
                       <p className="text-xs font-extrabold text-white">₹{modalPreview.revenue}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400">Prep Cost</span>
-                      <p className="text-xs font-extrabold text-amber-400">₹{modalPreview.cost}</p>
+                      <span className="text-[10px] text-[#788278]">Prep Cost</span>
+                      <p className="text-xs font-extrabold text-[#B77948]">₹{modalPreview.cost}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400">Gross Profit</span>
-                      <p className="text-xs font-extrabold text-[#22C55E]">₹{modalPreview.profit}</p>
+                      <span className="text-[10px] text-[#788278]">Gross Profit</span>
+                      <p className="text-xs font-extrabold text-[#66835F]">₹{modalPreview.profit}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400">Gross Margin</span>
-                      <p className="text-xs font-extrabold text-[#8B5CF6]">
+                      <span className="text-[10px] text-[#788278]">Gross Margin</span>
+                      <p className="text-xs font-extrabold text-[#496B50]">
                         {modalPreview.margin}%
                       </p>
                     </div>
@@ -1797,18 +1797,18 @@ export default function Analytics() {
               )}
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E4E1D7]">
                 <button
                   type="button"
                   onClick={() => setIsRecordModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-[#788278] hover:text-[#26382D] hover:bg-[#EEECE4] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submittingSale}
-                  className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] hover:from-[#7C3AED] hover:to-[#6D28D9] text-white text-xs font-bold shadow-lg shadow-[#8B5CF6]/20 transition-all cursor-pointer disabled:opacity-50"
+                  className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#314C3B] hover:bg-[#263B2F] text-white text-xs font-bold shadow-lg shadow-[#314C3B]/20 transition-all cursor-pointer disabled:opacity-50"
                 >
                   {submittingSale ? (
                     <>

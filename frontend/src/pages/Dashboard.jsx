@@ -66,7 +66,7 @@ export default function Dashboard() {
       color: 'blue',
     },
     {
-      title: 'BCG Menu Engineering',
+      title: 'Menu Performance',
       description:
         'Classify Star, Plowhorse, Puzzle, and Dog dishes based on recorded sales volume.',
       icon: TrendingUp,
@@ -75,7 +75,7 @@ export default function Dashboard() {
       color: 'green',
     },
     {
-      title: 'Price Volatility Impact',
+      title: 'Ingredient Cost Monitor',
       description:
         'Simulate wholesale inflation on raw materials to observe margin erosion in real-time.',
       icon: PieChart,
@@ -120,28 +120,28 @@ export default function Dashboard() {
   return (
     <div className="space-y-8 pb-10">
       {/* 1. WELCOME HERO CARD */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#151D30] border border-slate-800/80 p-6 sm:p-8 lg:p-10 shadow-lg shadow-black/20">
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 rounded-full bg-[#8B5CF6]/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 -mb-12 w-64 h-64 rounded-full bg-[#22C55E]/5 blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl bg-white border border-[#E4E1D7] p-6 sm:p-8 lg:p-10 shadow-lg shadow-black/20">
+        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 rounded-full bg-[#314C3B]/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 -mb-12 w-64 h-64 rounded-full bg-[#6E8A68]/5 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#314C3B]/15 text-[#496B50] border border-[#496B50]/30">
             <Sparkles size={13} />
-            Restaurant Profitability Engine
+            THE RESTAURANT LEDGER
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-            Welcome to <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#8B5CF6]">MenuMargin</span>
+            MenuMargin, at a glance
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-[#526257] leading-relaxed max-w-2xl">
             Manage ingredients, calculate recipe costs and improve restaurant profitability.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3.5">
             <button
               onClick={() => navigate('/recipes')}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-semibold shadow-md shadow-[#8B5CF6]/25 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#314C3B] hover:bg-[#263B2F] text-white text-sm font-semibold shadow-md shadow-[#314C3B]/25 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <Plus size={16} />
               Create Your First Recipe
@@ -149,7 +149,7 @@ export default function Dashboard() {
 
             <button
               onClick={() => navigate('/ingredients')}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/80 text-sm font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F0EFE8] hover:bg-[#E8E6DD] text-[#34483B] border border-[#DEDCD2] text-sm font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
               <ShoppingBasket size={16} />
               Add Ingredients
@@ -160,14 +160,14 @@ export default function Dashboard() {
 
       {/* ERROR BANNER */}
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-sm">
           <div className="flex items-center gap-3">
-            <AlertTriangle size={18} className="text-rose-400 flex-shrink-0" />
+            <AlertTriangle size={18} className="text-[#A85D52] flex-shrink-0" />
             <span>{error}</span>
           </div>
           <button
             onClick={loadData}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3E3DE] hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw size={13} />
             Retry
@@ -182,22 +182,22 @@ export default function Dashboard() {
             <h3 className="text-base font-bold text-white tracking-tight">
               Operational Metrics
             </h3>
-            <p className="text-xs text-slate-400">
-              Live indicators computed from your pantry and recipe catalog
+            <p className="text-xs text-[#788278]">
+              A working view of your kitchen economics
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             {loading ? (
-              <span className="text-xs text-slate-500 flex items-center gap-1.5">
-                <RefreshCw size={12} className="animate-spin text-[#8B5CF6]" />
+              <span className="text-xs text-[#8B9187] flex items-center gap-1.5">
+                <RefreshCw size={12} className="animate-spin text-[#496B50]" />
                 Refreshing...
               </span>
             ) : (
               <button
                 onClick={loadData}
                 title="Refresh live metrics"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-[#788278] hover:text-[#26382D] hover:bg-[#EEECE4] transition-colors"
               >
                 <RefreshCw size={13} />
               </button>
@@ -268,13 +268,13 @@ export default function Dashboard() {
               <h3 className="text-base font-bold text-white tracking-tight">
                 Recent Recipes &amp; Cost Analysis
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#788278]">
                 Menu dishes with live cost per serving and profit margins
               </p>
             </div>
             <button
               onClick={() => navigate('/recipes')}
-              className="text-xs font-semibold text-[#8B5CF6] hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#496B50] hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer"
             >
               View all recipes
               <ArrowRight size={14} />
@@ -286,42 +286,42 @@ export default function Dashboard() {
               <div
                 key={recipe._id}
                 onClick={() => navigate('/recipes')}
-                className="group relative flex flex-col justify-between p-5 rounded-2xl bg-[#151D30] border border-slate-800/80 hover:border-[#8B5CF6]/40 transition-all duration-200 cursor-pointer shadow-sm hover:-translate-y-0.5"
+                className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-[#E4E1D7] hover:border-[#496B50]/40 transition-all duration-200 cursor-pointer shadow-sm hover:-translate-y-0.5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#314C3B]/15 text-[#496B50] border border-[#496B50]/30">
                       {recipe.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#22C55E]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#66835F]">
                       {recipe.grossMarginPercent}% margin
                     </span>
                   </div>
 
                   <div>
-                    <h4 className="text-base font-bold text-white group-hover:text-[#8B5CF6] transition-colors truncate">
+                    <h4 className="text-base font-bold text-white group-hover:text-[#496B50] transition-colors truncate">
                       {recipe.name}
                     </h4>
-                    <p className="mt-1 text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="mt-1 text-xs text-[#788278] line-clamp-2 leading-relaxed">
                       {recipe.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800/70 space-y-2">
+                <div className="mt-4 pt-3 border-t border-[#E9E6DE] space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Selling Price:</span>
+                    <span className="text-[#788278]">Selling Price:</span>
                     <span className="font-bold text-white">₹{recipe.sellingPrice.toFixed(2)}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Cost / Serving:</span>
-                    <span className="font-semibold text-amber-400">
+                    <span className="text-[#788278]">Cost / Serving:</span>
+                    <span className="font-semibold text-[#B77948]">
                       ₹{recipe.costPerServing.toFixed(2)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Gross Profit:</span>
-                    <span className="font-semibold text-[#22C55E]">
+                    <span className="text-[#788278]">Gross Profit:</span>
+                    <span className="font-semibold text-[#66835F]">
                       ₹{recipe.grossProfit.toFixed(2)}
                     </span>
                   </div>
@@ -340,23 +340,23 @@ export default function Dashboard() {
               <h3 className="text-base font-bold text-white tracking-tight">
                 Ingredient Price Overview
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#788278]">
                 Verified market prices tracked per unit of measurement
               </p>
             </div>
             <button
               onClick={() => navigate('/ingredients')}
-              className="text-xs font-semibold text-[#8B5CF6] hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#496B50] hover:text-[#7C3AED] flex items-center gap-1 transition-colors cursor-pointer"
             >
               View all ingredients
               <ArrowRight size={14} />
             </button>
           </div>
 
-          <div className="overflow-hidden rounded-2xl bg-[#151D30] border border-slate-800/80 shadow-sm">
+          <div className="overflow-hidden rounded-2xl bg-white border border-[#E4E1D7] shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900/60 border-b border-slate-800/80 text-slate-400 font-semibold uppercase tracking-wider">
+                <thead className="bg-[#F7F6F1] border-b border-[#E4E1D7] text-[#788278] font-semibold uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-4 sm:px-6">Ingredient</th>
                     <th className="py-3 px-4">Category</th>
@@ -365,26 +365,26 @@ export default function Dashboard() {
                     <th className="py-3 px-4 sm:px-6">Price Source</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                   {statsData.sampleIngredients.map((ing) => (
                     <tr
                       key={ing._id}
-                      className="hover:bg-slate-800/40 transition-colors"
+                      className="hover:bg-[#F7F6F1] transition-colors"
                     >
                       <td className="py-3 px-4 sm:px-6 font-medium text-white flex items-center gap-2">
-                        <Utensils size={13} className="text-[#8B5CF6]" />
+                        <Utensils size={13} className="text-[#496B50]" />
                         {ing.name}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700/60">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#EEECE4] text-[#526257] border border-[#E4E1D7]">
                           {ing.category}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono text-slate-400">{ing.unit}</td>
+                      <td className="py-3 px-4 font-mono text-[#788278]">{ing.unit}</td>
                       <td className="py-3 px-4 font-bold text-white">
                         ₹{Number(ing.pricePerUnit).toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 sm:px-6 text-slate-400 truncate max-w-xs">
+                      <td className="py-3 px-4 sm:px-6 text-[#788278] truncate max-w-xs">
                         {ing.priceSource || 'Verified Market Reference'}
                       </td>
                     </tr>
@@ -403,8 +403,8 @@ export default function Dashboard() {
             <h3 className="text-base font-bold text-white tracking-tight">
               Quick Actions
             </h3>
-            <p className="text-xs text-slate-400">
-              Direct access to the core modules of MenuMargin
+            <p className="text-xs text-[#788278]">
+              Your daily operating tools
             </p>
           </div>
         </div>
@@ -416,29 +416,29 @@ export default function Dashboard() {
               <div
                 key={action.title}
                 onClick={() => navigate(action.route)}
-                className="group relative flex flex-col justify-between p-6 rounded-2xl bg-[#151D30] border border-slate-800/80 hover:border-[#8B5CF6]/50 shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-[#E4E1D7] hover:border-[#496B50]/50 shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white transition-all duration-200">
+                    <div className="w-11 h-11 rounded-xl bg-[#314C3B]/15 border border-[#496B50]/30 flex items-center justify-center text-[#496B50] group-hover:bg-[#314C3B] group-hover:text-[#26382D] transition-all duration-200">
                       <Icon size={20} />
                     </div>
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-800/80 text-slate-300 border border-slate-700/60">
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#F0EFE8] text-[#526257] border border-[#E4E1D7]">
                       {action.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h4 className="text-base font-bold text-white group-hover:text-[#8B5CF6] transition-colors flex items-center gap-1.5">
+                    <h4 className="text-base font-bold text-white group-hover:text-[#496B50] transition-colors flex items-center gap-1.5">
                       {action.title}
                     </h4>
-                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">
+                    <p className="mt-1.5 text-xs text-[#788278] leading-relaxed">
                       {action.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs font-semibold text-slate-300 group-hover:text-[#8B5CF6] transition-colors">
+                <div className="mt-5 pt-4 border-t border-[#E9E6DE] flex items-center justify-between text-xs font-semibold text-[#526257] group-hover:text-[#496B50] transition-colors">
                   <span>Open Module</span>
                   <ArrowRight
                     size={15}
@@ -457,7 +457,7 @@ export default function Dashboard() {
           <h3 className="text-base font-bold text-white tracking-tight">
             Getting Started with Food Costing
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#788278]">
             Follow these four systematic steps to establish full margin visibility
           </p>
         </div>
@@ -468,13 +468,13 @@ export default function Dashboard() {
             return (
               <div
                 key={step.number}
-                className="relative flex flex-col justify-between p-6 rounded-2xl bg-[#151D30] border border-slate-800/80 transition-all duration-200"
+                className="relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-[#E4E1D7] transition-all duration-200"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-black text-slate-700 font-mono">
+                  <span className="text-2xl font-black text-[#526257] font-mono">
                     {step.number}
                   </span>
-                  <div className="w-8 h-8 rounded-lg bg-slate-800/80 flex items-center justify-center text-slate-400">
+                  <div className="w-8 h-8 rounded-lg bg-[#F0EFE8] flex items-center justify-center text-[#788278]">
                     <StepIcon size={16} />
                   </div>
                 </div>
@@ -483,13 +483,13 @@ export default function Dashboard() {
                   <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
                     {step.title}
                   </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#788278] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-slate-800/60 flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
-                  <CheckCircle2 size={13} className="text-[#8B5CF6]" />
+                <div className="mt-5 pt-3 border-t border-[#E9E6DE] flex items-center gap-1.5 text-[11px] font-medium text-[#788278]">
+                  <CheckCircle2 size={13} className="text-[#496B50]" />
                   <span>Step {idx + 1} of 4</span>
                 </div>
               </div>

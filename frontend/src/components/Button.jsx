@@ -9,7 +9,7 @@ export default function Button({
   type = 'button',
 }) {
   const base =
-    'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed';
 
   const sizes = {
     sm: 'text-xs px-3 py-1.5 gap-1.5',
@@ -19,15 +19,15 @@ export default function Button({
 
   const variants = {
     primary:
-      'bg-[#8B5CF6] hover:bg-[#7C3AED] text-white shadow-md shadow-[#8B5CF6]/20 hover:scale-[1.01] active:scale-[0.98]',
+      'bg-[#314C3B] hover:bg-[#263B2F] text-white active:translate-y-px',
     secondary:
-      'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 hover:scale-[1.01] active:scale-[0.98]',
+      'bg-[#EEECE4] hover:bg-[#E8E6DD] text-[#34483B] border border-[#DEDCD2] active:translate-y-px',
     outline:
-      'bg-transparent hover:bg-slate-800/60 text-slate-300 border border-slate-700/80 hover:text-white',
+      'bg-transparent hover:bg-[#F4F2EC] text-[#526257] border border-[#DEDCD2] hover:text-[#26382D]',
     ghost:
-      'bg-transparent hover:bg-slate-800/60 text-slate-400 hover:text-white',
+      'bg-transparent hover:bg-[#F4F2EC] text-[#788278] hover:text-[#26382D]',
     success:
-      'bg-[#22C55E] hover:bg-[#16A34A] text-white shadow-md shadow-[#22C55E]/20 hover:scale-[1.01] active:scale-[0.98]',
+      'bg-[#6E8A68] hover:bg-[#587451] text-white shadow-md shadow-[#66835F]/20 active:translate-y-px',
   };
 
   return (

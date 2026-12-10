@@ -19,11 +19,11 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
   const getRoleBadge = (role) => {
     switch (role) {
       case 'admin':
-        return 'bg-purple-500/15 text-purple-400 border-purple-500/30';
+        return 'bg-[#EDF1E9] text-[#496B50] border-[#D8E2D3]';
       case 'chef':
-        return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+        return 'bg-[#EAF0E6] text-[#66835F] border-[#D8E2D3]';
       default:
-        return 'bg-blue-500/15 text-blue-400 border-blue-500/30';
+        return 'bg-[#F0F1EB] text-[#64796B] border-[#DCE1D7]';
     }
   };
 
@@ -33,12 +33,12 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
   };
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-18 px-4 sm:px-8 bg-[#0B1020]/80 backdrop-blur-md border-b border-slate-800/80">
+    <header className="sticky top-0 z-30 flex items-center justify-between h-18 px-4 sm:px-8 bg-[#F5F3ED]/80 backdrop-blur-md border-b border-[#E4E1D7]">
       {/* Left: Mobile Toggle & Page Title */}
       <div className="flex items-center gap-3 sm:gap-4">
         <button
           onClick={onMenuClick}
-          className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/80 lg:hidden transition-colors"
+          className="p-2 text-[#788278] hover:text-[#26382D] rounded-xl hover:bg-[#F0EFE8] lg:hidden transition-colors"
           aria-label="Open sidebar"
         >
           <Menu size={20} />
@@ -49,12 +49,12 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
             <h1 className="text-lg sm:text-xl font-bold text-white tracking-tight">
               {title}
             </h1>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#314C3B]/15 text-[#496B50] border border-[#496B50]/30">
               <ShieldCheck size={11} />
-              Production Protected
+              WORKSPACE
             </span>
           </div>
-          <p className="text-xs text-slate-400 hidden sm:block">
+          <p className="text-xs text-[#788278] hidden sm:block">
             {subtitle}
           </p>
         </div>
@@ -63,28 +63,28 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
       {/* Right: Date, Notification, Profile & Logout */}
       <div className="flex items-center gap-2 sm:gap-4">
         {/* Date Display */}
-        <div className="hidden md:flex items-center px-3 py-1.5 rounded-xl bg-[#151D30] border border-slate-800/80 text-xs text-slate-300">
-          <span className="text-slate-400 mr-1.5">Date:</span>
-          <span className="font-medium text-slate-200">{currentDate}</span>
+        <div className="hidden md:flex items-center px-3 py-1.5 rounded-xl bg-white border border-[#E4E1D7] text-xs text-[#526257]">
+          <span className="text-[#788278] mr-1.5">Today</span>
+          <span className="font-medium text-[#34483B]">{currentDate}</span>
         </div>
 
         {/* Notification Bell */}
         <button
           type="button"
-          className="relative p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800/80 transition-colors"
+          className="relative p-2 text-[#788278] hover:text-[#26382D] rounded-xl hover:bg-[#F0EFE8] transition-colors"
           aria-label="Notifications"
           title="Notifications"
         >
           <Bell size={18} />
           {hasNotification && (
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#22C55E] ring-2 ring-[#0B1020]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#6E8A68] ring-2 ring-[#F5F3ED]" />
           )}
         </button>
 
         {/* User Profile Section */}
         {isAuthenticated && user ? (
-          <div className="flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-slate-800/80">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] flex items-center justify-center text-xs font-bold text-white shadow-sm">
+          <div className="flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-[#E4E1D7]">
+            <div className="w-8 h-8 rounded-xl bg-[#314C3B] flex items-center justify-center text-xs font-bold text-white shadow-sm">
               {user.name
                 ? user.name
                     .split(' ')
@@ -106,7 +106,7 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
                 >
                   {user.role}
                 </span>
-                <span className="text-[10px] text-slate-400 truncate max-w-[120px]">
+                <span className="text-[10px] text-[#788278] truncate max-w-[120px]">
                   {user.email}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
             {/* Logout Action */}
             <button
               onClick={handleLogout}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#788278] hover:text-[#A85D52] hover:bg-[#F8EEEB] transition-colors cursor-pointer"
               title="Sign Out"
             >
               <LogOut size={16} />
@@ -124,7 +124,7 @@ export default function Header({ onMenuClick, title = 'Dashboard', subtitle = 'W
         ) : (
           <Link
             to="/login"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#8B5CF6]/20 hover:bg-[#8B5CF6]/30 text-[#8B5CF6] text-xs font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#314C3B]/20 hover:bg-[#314C3B]/30 text-[#496B50] text-xs font-bold transition-all cursor-pointer"
           >
             <LogIn size={14} />
             <span>Sign In</span>

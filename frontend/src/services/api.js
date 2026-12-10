@@ -403,9 +403,12 @@ export async function listSales(params = {}) {
  */
 export async function downloadReport(type = 'profitability', format = 'csv', params = {}) {
   const url = `${BASE_URL}/reports/${type}`;
+  const token = localStorage.getItem('menumargin_token');
   const response = await axios.get(url, {
     params: { ...params, format },
     responseType: 'blob',
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    timeout: 30000,
   });
 
   const mimeType = format === 'pdf' ? 'application/pdf' : 'text/csv';

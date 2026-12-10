@@ -8,7 +8,7 @@ export default function MainLayout() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#0B1020] text-slate-100">
+    <div className="flex h-screen overflow-hidden bg-[#F5F3ED] text-[#263B2F]">
       {/* Sidebar Navigation */}
       <Sidebar
         isCollapsed={isCollapsed}
@@ -23,12 +23,12 @@ export default function MainLayout() {
         <Header
           onMenuClick={() => setIsMobileOpen(true)}
           title="Dashboard"
-          subtitle="Menu Cost & Margin Management"
+          subtitle="Restaurant operations · Cost control · Profitability"
         />
 
         {/* Scrollable Page Body */}
         <main className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 sm:py-8">
-          <div className="w-full max-w-7xl mx-auto space-y-8">
+          <div className="w-full max-w-[1480px] mx-auto space-y-8">
             <Outlet />
           </div>
         </main>

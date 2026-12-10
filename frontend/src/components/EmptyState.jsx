@@ -9,9 +9,9 @@ export default function EmptyState({
   stepHint,
 }) {
   return (
-    <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl bg-[#151D30] border border-slate-800/80 shadow-sm space-y-4">
+    <div className="flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl bg-white border border-[#E4E1D7] shadow-sm space-y-4">
       {Icon && (
-        <div className="w-16 h-16 rounded-2xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#8B5CF6] shadow-inner">
+        <div className="w-16 h-16 rounded-2xl bg-[#314C3B]/15 border border-[#496B50]/30 flex items-center justify-center text-[#496B50] shadow-inner">
           <Icon size={28} />
         </div>
       )}
@@ -21,7 +21,7 @@ export default function EmptyState({
           {title}
         </h3>
         {description && (
-          <p className="text-sm text-slate-400 leading-relaxed">
+          <p className="text-sm text-[#788278] leading-relaxed">
             {description}
           </p>
         )}
@@ -32,7 +32,7 @@ export default function EmptyState({
           {actionText && onAction && (
             <button
               onClick={onAction}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-sm font-semibold shadow-md shadow-[#8B5CF6]/25 transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#314C3B] hover:bg-[#263B2F] text-white text-sm font-semibold shadow-md shadow-[#314C3B]/25 transition-all duration-200 cursor-pointer"
             >
               {actionText}
             </button>
@@ -41,7 +41,7 @@ export default function EmptyState({
           {secondaryActionText && onSecondaryAction && (
             <button
               onClick={onSecondaryAction}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/80 text-sm font-medium transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EEECE4] hover:bg-[#E8E6DD] text-[#526257] border border-[#DEDCD2] text-sm font-medium transition-all duration-200 cursor-pointer"
             >
               {secondaryActionText}
             </button>
@@ -51,7 +51,7 @@ export default function EmptyState({
 
       {stepHint && (
         <div className="pt-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/60 text-slate-400 border border-slate-700/50">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#F4F2EC] text-[#788278] border border-[#E4E1D7]">
             {stepHint}
           </span>
         </div>

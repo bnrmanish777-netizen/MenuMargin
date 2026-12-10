@@ -589,7 +589,7 @@ export default function Recipes() {
 
       {/* Success Notification */}
       {successMsg && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#22C55E]/15 border border-[#22C55E]/30 text-[#22C55E] text-sm font-medium">
+        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#6E8A68]/15 border border-[#8AA184]/30 text-[#66835F] text-sm font-medium">
           <Check size={16} />
           <span>{successMsg}</span>
         </div>
@@ -597,11 +597,11 @@ export default function Recipes() {
 
       {/* Error Notice */}
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-sm">
           <span>{error}</span>
           <button
             onClick={loadData}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3E3DE] hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw size={12} />
             Retry
@@ -610,7 +610,7 @@ export default function Recipes() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-4 rounded-2xl bg-[#151D30] border border-slate-800/80">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#E4E1D7]">
         <SearchBar
           value={searchQuery}
           onChange={setSearchQuery}
@@ -621,7 +621,7 @@ export default function Recipes() {
 
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
-          <span className="text-xs text-slate-400 flex items-center gap-1 mr-1 hidden sm:flex">
+          <span className="text-xs text-[#788278] flex items-center gap-1 mr-1 hidden sm:flex">
             <Filter size={12} />
             Category:
           </span>
@@ -631,8 +631,8 @@ export default function Recipes() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#8B5CF6] text-white shadow-sm shadow-[#8B5CF6]/30'
-                  : 'bg-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-700/50'
+                  ? 'bg-[#314C3B] text-white shadow-sm shadow-[#314C3B]/30'
+                  : 'bg-[#F4F2EC] text-[#788278] hover:text-[#34483B] hover:bg-[#EEECE4] border border-[#E4E1D7]'
               }`}
             >
               {cat}
@@ -647,7 +647,7 @@ export default function Recipes() {
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="h-80 rounded-2xl bg-[#151D30] border border-slate-800/80 animate-pulse"
+              className="h-80 rounded-2xl bg-white border border-[#E4E1D7] animate-pulse"
             />
           ))}
         </div>
@@ -680,18 +680,18 @@ export default function Recipes() {
           {filteredRecipes.map((recipe) => (
             <div
               key={recipe._id}
-              className="flex flex-col justify-between p-6 rounded-2xl bg-[#151D30] border border-slate-800/80 hover:border-[#8B5CF6]/40 transition-all duration-200 shadow-sm"
+              className="flex flex-col justify-between p-6 rounded-2xl bg-white border border-[#E4E1D7] hover:border-[#496B50]/40 transition-all duration-200 shadow-sm"
             >
               <div className="space-y-4">
                 {/* Header */}
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30">
+                      <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-[#314C3B]/15 text-[#496B50] border border-[#496B50]/30">
                         {recipe.category}
                       </span>
                       {recipe.servings && (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#EEECE4] text-[#526257]">
                           {recipe.servings} Servings
                         </span>
                       )}
@@ -703,24 +703,24 @@ export default function Recipes() {
 
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <span className="text-xs text-slate-400 block">Selling Price</span>
+                      <span className="text-xs text-[#788278] block">Selling Price</span>
                       <span className="text-2xl font-extrabold text-white">
                         ₹{recipe.sellingPrice.toFixed(2)}
                       </span>
-                      <span className="text-[10px] text-slate-500 block">per serving</span>
+                      <span className="text-[10px] text-[#8B9187] block">per serving</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => openEditModal(recipe)}
                         title="Edit Recipe"
-                        className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+                        className="p-1.5 text-[#788278] hover:text-[#26382D] rounded-lg hover:bg-[#EEECE4] transition-colors"
                       >
                         <Edit2 size={14} />
                       </button>
                       <button
                         onClick={() => handleDelete(recipe)}
                         title="Delete Recipe"
-                        className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-rose-500/10 transition-colors"
+                        className="p-1.5 text-[#788278] hover:text-[#A85D52] rounded-lg hover:bg-[#F8EEEB] transition-colors"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -730,22 +730,22 @@ export default function Recipes() {
 
                 {/* Timing & Serving Meta */}
                 {(recipe.prepTime || recipe.cookTime || recipe.servingSuggestion) && (
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-1">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#788278] pt-1">
                     {recipe.prepTime && (
-                      <span className="flex items-center gap-1 bg-slate-800/40 px-2 py-1 rounded-md">
-                        <Clock size={12} className="text-[#8B5CF6]" />
-                        Prep: <strong className="text-slate-300">{recipe.prepTime}</strong>
+                      <span className="flex items-center gap-1 bg-[#F7F6F1] px-2 py-1 rounded-md">
+                        <Clock size={12} className="text-[#496B50]" />
+                        Prep: <strong className="text-[#526257]">{recipe.prepTime}</strong>
                       </span>
                     )}
                     {recipe.cookTime && (
-                      <span className="flex items-center gap-1 bg-slate-800/40 px-2 py-1 rounded-md">
-                        <Clock size={12} className="text-[#22C55E]" />
-                        Cook: <strong className="text-slate-300">{recipe.cookTime}</strong>
+                      <span className="flex items-center gap-1 bg-[#F7F6F1] px-2 py-1 rounded-md">
+                        <Clock size={12} className="text-[#66835F]" />
+                        Cook: <strong className="text-[#526257]">{recipe.cookTime}</strong>
                       </span>
                     )}
                     {recipe.servingSuggestion && (
-                      <span className="flex items-center gap-1 bg-slate-800/40 px-2 py-1 rounded-md truncate max-w-xs">
-                        <UtensilsCrossed size={12} className="text-amber-400 flex-shrink-0" />
+                      <span className="flex items-center gap-1 bg-[#F7F6F1] px-2 py-1 rounded-md truncate max-w-xs">
+                        <UtensilsCrossed size={12} className="text-[#B77948] flex-shrink-0" />
                         <span className="truncate">{recipe.servingSuggestion}</span>
                       </span>
                     )}
@@ -753,43 +753,43 @@ export default function Recipes() {
                 )}
 
                 {/* Description */}
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#526257] leading-relaxed">
                   {recipe.description}
                 </p>
 
                 {/* Key Metrics Strip (Step 5 Advanced Calculations) */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-[#F7F6F1] border border-[#E4E1D7] text-center">
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Cost / Serving
                     </span>
-                    <span className="text-sm font-bold text-amber-400">
+                    <span className="text-sm font-bold text-[#B77948]">
                       ₹{recipe.costPerServing.toFixed(2)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Food Cost %
                     </span>
-                    <span className="text-sm font-bold text-slate-200">
+                    <span className="text-sm font-bold text-[#34483B]">
                       {recipe.foodCostPercent !== undefined
                         ? `${recipe.foodCostPercent}%`
                         : `${((recipe.costPerServing / recipe.sellingPrice) * 100).toFixed(1)}%`}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Gross Profit
                     </span>
-                    <span className="text-sm font-bold text-[#22C55E]">
+                    <span className="text-sm font-bold text-[#66835F]">
                       ₹{recipe.grossProfit.toFixed(2)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Gross Margin
                     </span>
-                    <span className="text-sm font-bold text-[#22C55E]">
+                    <span className="text-sm font-bold text-[#66835F]">
                       {recipe.grossMarginPercent}%
                     </span>
                   </div>
@@ -797,27 +797,27 @@ export default function Recipes() {
 
                 {/* Ingredient Breakdown List */}
                 <div className="space-y-1.5 pt-1">
-                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Layers size={13} className="text-[#8B5CF6]" />
+                  <span className="text-[11px] font-semibold text-[#788278] uppercase tracking-wider flex items-center gap-1.5">
+                    <Layers size={13} className="text-[#496B50]" />
                     Formula Breakdown ({recipe.ingredientBreakdown?.length || 0} Ingredients for {recipe.servings} Servings)
                   </span>
                   <div className="max-h-36 overflow-y-auto space-y-1 pr-1">
                     {recipe.ingredientBreakdown?.map((item) => (
                       <div
                         key={item.name}
-                        className="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-800/40 text-xs text-slate-300"
+                        className="flex items-center justify-between py-1 px-2.5 rounded-lg bg-[#F7F6F1] text-xs text-[#526257]"
                       >
                         <span className="font-medium truncate mr-2">
                           {item.name}
                         </span>
-                        <div className="flex items-center gap-3 flex-shrink-0 text-slate-400 font-mono text-[11px]">
+                        <div className="flex items-center gap-3 flex-shrink-0 text-[#788278] font-mono text-[11px]">
                           <span>
                             {item.rawQuantity} {item.recipeUnit}
                           </span>
-                          <span className="font-bold text-slate-200">
+                          <span className="font-bold text-[#34483B]">
                             ₹{item.cost.toFixed(2)}
                           </span>
-                          <span className="text-[10px] text-[#8B5CF6]">
+                          <span className="text-[10px] text-[#496B50]">
                             ({item.costPercentage}%)
                           </span>
                         </div>
@@ -828,13 +828,13 @@ export default function Recipes() {
 
                 {/* Collapsible Cooking Instructions */}
                 {Array.isArray(recipe.instructions) && recipe.instructions.length > 0 && (
-                  <div className="pt-2 border-t border-slate-800/60">
+                  <div className="pt-2 border-t border-[#E9E6DE]">
                     <button
                       onClick={() => toggleInstructions(recipe._id)}
-                      className="w-full flex items-center justify-between text-xs text-slate-400 hover:text-slate-200 py-1 transition-colors"
+                      className="w-full flex items-center justify-between text-xs text-[#788278] hover:text-[#34483B] py-1 transition-colors"
                     >
-                      <span className="font-semibold text-slate-300 flex items-center gap-1.5">
-                        <Sparkles size={13} className="text-[#8B5CF6]" />
+                      <span className="font-semibold text-[#526257] flex items-center gap-1.5">
+                        <Sparkles size={13} className="text-[#496B50]" />
                         Preparation Instructions ({recipe.instructions.length} Steps)
                       </span>
                       {expandedInstructions[recipe._id] ? (
@@ -845,7 +845,7 @@ export default function Recipes() {
                     </button>
 
                     {expandedInstructions[recipe._id] && (
-                      <ol className="mt-2 space-y-1 text-xs text-slate-300 list-decimal list-inside pl-1 bg-slate-900/40 p-3 rounded-xl border border-slate-800/70">
+                      <ol className="mt-2 space-y-1 text-xs text-[#526257] list-decimal list-inside pl-1 bg-[#F7F6F1] p-3 rounded-xl border border-[#E9E6DE]">
                         {recipe.instructions.map((step, idx) => (
                           <li key={idx} className="leading-relaxed">
                             {step}
@@ -858,14 +858,14 @@ export default function Recipes() {
               </div>
 
               {/* Card Footer: Cost Analysis & Sensitivity Analysis */}
-              <div className="mt-5 pt-3 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-slate-400">
+              <div className="mt-5 pt-3 border-t border-[#E9E6DE] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[#788278]">
                   Total Batch Cost: <strong className="text-white">₹{recipe.totalCost.toFixed(2)}</strong>
                 </span>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => openCostAnalysisModal(recipe)}
-                    className="inline-flex items-center gap-1 font-semibold text-[#22C55E] hover:text-emerald-400 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#66835F] hover:text-[#66835F] transition-colors cursor-pointer"
                     title="Open Detailed Cost Analysis & Target Margin Price Calculator"
                   >
                     <Calculator size={13} />
@@ -873,7 +873,7 @@ export default function Recipes() {
                   </button>
                   <button
                     onClick={() => navigate(`/analytics?recipeId=${recipe._id}`)}
-                    className="inline-flex items-center gap-1 font-semibold text-[#8B5CF6] hover:text-[#7C3AED] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#496B50] hover:text-[#7C3AED] transition-colors cursor-pointer"
                   >
                     <TrendingUp size={13} />
                     Sensitivity
@@ -889,27 +889,27 @@ export default function Recipes() {
       {/* CREATE / EDIT RECIPE MODAL (TASKS 1 & 2) */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#151D30] border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border border-[#E4E1D7] p-6 sm:p-8 shadow-2xl space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E4E1D7]">
               <div>
                 <h3 className="text-lg font-bold text-white">
                   {editingRecipe ? 'Edit Recipe' : 'Add New Recipe'}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#788278]">
                   Combine ingredients with portion sizes to calculate food cost per serving
                 </p>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1 text-[#788278] hover:text-[#26382D] rounded-lg hover:bg-[#EEECE4]"
               >
                 <X size={18} />
               </button>
             </div>
 
             {modalError && (
-              <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-xs flex items-center gap-2">
                 <AlertTriangle size={15} className="flex-shrink-0" />
                 <span>{modalError}</span>
               </div>
@@ -917,7 +917,7 @@ export default function Recipes() {
 
             <form onSubmit={handleFormSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Recipe / Dish Name *
                 </label>
                 <input
@@ -926,19 +926,19 @@ export default function Recipes() {
                   placeholder="e.g. Paneer Butter Masala, Vegetable Biryani"
                   value={recipeForm.name}
                   onChange={(e) => setRecipeForm({ ...recipeForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Category *
                   </label>
                   <select
                     value={recipeForm.category}
                     onChange={(e) => setRecipeForm({ ...recipeForm, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   >
                     {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                       <option key={c} value={c}>
@@ -949,7 +949,7 @@ export default function Recipes() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Selling Price (₹ per serving) *
                   </label>
                   <input
@@ -962,12 +962,12 @@ export default function Recipes() {
                     onChange={(e) =>
                       setRecipeForm({ ...recipeForm, sellingPrice: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Portion Servings *
                   </label>
                   <input
@@ -976,7 +976,7 @@ export default function Recipes() {
                     required
                     value={recipeForm.servings}
                     onChange={(e) => setRecipeForm({ ...recipeForm, servings: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
               </div>
@@ -984,7 +984,7 @@ export default function Recipes() {
               {/* Prep Time, Cook Time, Serving Suggestion */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Prep Time
                   </label>
                   <input
@@ -992,11 +992,11 @@ export default function Recipes() {
                     placeholder="e.g. 15 minutes"
                     value={recipeForm.prepTime}
                     onChange={(e) => setRecipeForm({ ...recipeForm, prepTime: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Cook Time
                   </label>
                   <input
@@ -1004,11 +1004,11 @@ export default function Recipes() {
                     placeholder="e.g. 20 minutes"
                     value={recipeForm.cookTime}
                     onChange={(e) => setRecipeForm({ ...recipeForm, cookTime: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Serving Suggestion
                   </label>
                   <input
@@ -1018,13 +1018,13 @@ export default function Recipes() {
                     onChange={(e) =>
                       setRecipeForm({ ...recipeForm, servingSuggestion: e.target.value })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Description
                 </label>
                 <textarea
@@ -1034,13 +1034,13 @@ export default function Recipes() {
                   onChange={(e) =>
                     setRecipeForm({ ...recipeForm, description: e.target.value })
                   }
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
               {/* Step-by-Step Cooking Instructions */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Cooking Instructions (Enter one step per line)
                 </label>
                 <textarea
@@ -1050,20 +1050,20 @@ export default function Recipes() {
                   onChange={(e) =>
                     setRecipeForm({ ...recipeForm, instructionsText: e.target.value })
                   }
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-[#8B5CF6] font-mono leading-relaxed"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50] font-mono leading-relaxed"
                 />
               </div>
 
               {/* ============================================================== */}
               {/* FORMULA INGREDIENTS SECTION (TASKS 1 & 2)                       */}
               {/* ============================================================== */}
-              <div className="space-y-3 pt-3 border-t border-slate-800">
+              <div className="space-y-3 pt-3 border-t border-[#E4E1D7]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
                       Formula Ingredients ({recipeForm.ingredients.length})
                     </span>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-[#788278]">
                       {availableIngredients.length} ingredients catalogued in database
                     </p>
                   </div>
@@ -1072,7 +1072,7 @@ export default function Recipes() {
                     <button
                       type="button"
                       onClick={() => openQuickIngredientModal(recipeForm.ingredients.length)}
-                      className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#8B5CF6] bg-[#8B5CF6]/15 hover:bg-[#8B5CF6]/25 border border-[#8B5CF6]/30 flex items-center gap-1 transition-colors cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#496B50] bg-[#314C3B]/15 hover:bg-[#314C3B]/25 border border-[#496B50]/30 flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       <Plus size={13} />
                       Create New Ingredient
@@ -1081,7 +1081,7 @@ export default function Recipes() {
                     <button
                       type="button"
                       onClick={handleAddIngredientRow}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#8B5CF6] hover:bg-[#7C3AED] flex items-center gap-1 transition-all shadow-sm cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-[#314C3B] hover:bg-[#263B2F] flex items-center gap-1 transition-all shadow-sm cursor-pointer"
                     >
                       <Plus size={13} />
                       Add Ingredient
@@ -1091,13 +1091,13 @@ export default function Recipes() {
 
                 {/* Empty State when no ingredients added yet (Task 2) */}
                 {recipeForm.ingredients.length === 0 ? (
-                  <div className="p-8 text-center rounded-xl bg-slate-900/40 border border-dashed border-slate-800 space-y-2">
-                    <Layers size={24} className="mx-auto text-slate-600" />
-                    <p className="text-xs font-medium text-slate-400">
+                  <div className="p-8 text-center rounded-xl bg-[#F7F6F1] border border-dashed border-[#E4E1D7] space-y-2">
+                    <Layers size={24} className="mx-auto text-[#8B9187]" />
+                    <p className="text-xs font-medium text-[#788278]">
                       No ingredients added to this recipe yet.
                     </p>
-                    <p className="text-[11px] text-slate-500">
-                      Click <strong className="text-[#8B5CF6]">&quot;+ Add Ingredient&quot;</strong> above to specify raw materials and grammages.
+                    <p className="text-[11px] text-[#8B9187]">
+                      Click <strong className="text-[#496B50]">&quot;+ Add Ingredient&quot;</strong> above to specify raw materials and grammages.
                     </p>
                   </div>
                 ) : (
@@ -1105,9 +1105,9 @@ export default function Recipes() {
                     {recipeForm.ingredients.map((item, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800"
+                        className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7]"
                       >
-                        <span className="text-[11px] font-mono text-slate-500 w-5 text-center flex-shrink-0">
+                        <span className="text-[11px] font-mono text-[#8B9187] w-5 text-center flex-shrink-0">
                           #{idx + 1}
                         </span>
 
@@ -1116,8 +1116,8 @@ export default function Recipes() {
                           required
                           value={item.ingredient}
                           onChange={(e) => handleIngredientChange(idx, 'ingredient', e.target.value)}
-                          className={`flex-1 px-3 py-1.5 rounded-lg bg-slate-800 border text-xs text-white focus:outline-none focus:border-[#8B5CF6] ${
-                            !item.ingredient ? 'border-amber-500/50 text-slate-400' : 'border-slate-700'
+                          className={`flex-1 px-3 py-1.5 rounded-lg bg-[#EEECE4] border text-xs text-white focus:outline-none focus:border-[#496B50] ${
+                            !item.ingredient ? 'border-amber-500/50 text-[#788278]' : 'border-[#DEDCD2]'
                           }`}
                         >
                           <option value="">-- Select Ingredient --</option>
@@ -1137,7 +1137,7 @@ export default function Recipes() {
                           placeholder="Quantity"
                           value={item.quantity}
                           onChange={(e) => handleIngredientChange(idx, 'quantity', e.target.value)}
-                          className="w-24 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-[#8B5CF6]"
+                          className="w-24 px-2.5 py-1.5 rounded-lg bg-[#EEECE4] border border-[#DEDCD2] text-xs text-white font-mono focus:outline-none focus:border-[#496B50]"
                         />
 
                         {/* Recipe Unit Selector */}
@@ -1145,8 +1145,8 @@ export default function Recipes() {
                           required
                           value={item.unit}
                           onChange={(e) => handleIngredientChange(idx, 'unit', e.target.value)}
-                          className={`w-20 px-2 py-1.5 rounded-lg bg-slate-800 border text-xs text-white focus:outline-none focus:border-[#8B5CF6] ${
-                            !item.unit ? 'border-amber-500/50 text-slate-400' : 'border-slate-700'
+                          className={`w-20 px-2 py-1.5 rounded-lg bg-[#EEECE4] border text-xs text-white focus:outline-none focus:border-[#496B50] ${
+                            !item.unit ? 'border-amber-500/50 text-[#788278]' : 'border-[#DEDCD2]'
                           }`}
                         >
                           <option value="">Unit</option>
@@ -1162,7 +1162,7 @@ export default function Recipes() {
                           type="button"
                           onClick={() => handleRemoveIngredientRow(idx)}
                           title="Remove ingredient"
-                          className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-rose-500/10 transition-colors"
+                          className="p-1.5 text-[#788278] hover:text-[#A85D52] rounded-lg hover:bg-[#F8EEEB] transition-colors"
                         >
                           <X size={15} />
                         </button>
@@ -1174,9 +1174,9 @@ export default function Recipes() {
 
               {/* Live Warnings Display (Step 5) */}
               {preview.warnings && preview.warnings.length > 0 && (
-                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs space-y-1">
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-[#EAD8C5] text-amber-300 text-xs space-y-1">
                   <div className="flex items-center gap-1.5 font-bold">
-                    <ShieldAlert size={14} className={preview.isLoss ? 'text-rose-400' : 'text-amber-400'} />
+                    <ShieldAlert size={14} className={preview.isLoss ? 'text-[#A85D52]' : 'text-[#B77948]'} />
                     <span>Calculation Engine Alerts:</span>
                   </div>
                   <ul className="list-disc list-inside space-y-0.5 text-[11px] text-amber-200/90 pl-1">
@@ -1188,24 +1188,24 @@ export default function Recipes() {
               )}
 
               {/* Live Cost & Margin Engine Preview (Step 5) */}
-              <div className="p-4 rounded-xl bg-slate-900/60 border border-[#8B5CF6]/30 space-y-3">
+              <div className="p-4 rounded-xl bg-[#F7F6F1] border border-[#496B50]/30 space-y-3">
                 <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase block font-medium">
                       Total Prep Cost
                     </span>
                     <span className="text-sm font-bold text-white">₹{preview.totalCost}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase block font-medium">
                       Cost / Serving
                     </span>
-                    <span className="text-sm font-bold text-amber-400">
+                    <span className="text-sm font-bold text-[#B77948]">
                       ₹{preview.costPerServing}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase block font-medium">
                       Selling Price
                     </span>
                     <span className="text-sm font-bold text-white">
@@ -1213,44 +1213,44 @@ export default function Recipes() {
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase block font-medium">
                       Gross Profit
                     </span>
                     <span
                       className={`text-sm font-bold ${
-                        parseFloat(preview.grossProfit) >= 0 ? 'text-[#22C55E]' : 'text-rose-400'
+                        parseFloat(preview.grossProfit) >= 0 ? 'text-[#66835F]' : 'text-[#A85D52]'
                       }`}
                     >
                       ₹{preview.grossProfit}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase block font-medium">
                       Gross Margin
                     </span>
                     <span
                       className={`text-sm font-bold ${
-                        parseFloat(preview.margin) >= 0 ? 'text-[#22C55E]' : 'text-rose-400'
+                        parseFloat(preview.margin) >= 0 ? 'text-[#66835F]' : 'text-[#A85D52]'
                       }`}
                     >
                       {preview.margin}%
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase block font-medium">
+                    <span className="text-[10px] text-[#788278] uppercase block font-medium">
                       Food Cost %
                     </span>
-                    <span className="text-sm font-bold text-slate-300">
+                    <span className="text-sm font-bold text-[#526257]">
                       {preview.foodCostPct}%
                     </span>
                   </div>
                 </div>
 
                 {/* Target Margin & Recommended Price Preview Strip */}
-                <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div className="pt-2 border-t border-[#E4E1D7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-slate-400 font-medium">Target Margin:</span>
-                    <div className="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
+                    <span className="text-[11px] text-[#788278] font-medium">Target Margin:</span>
+                    <div className="inline-flex rounded-lg bg-[#EEECE4] p-0.5 border border-[#DEDCD2]">
                       {[60, 65, 70, 75].map((tm) => (
                         <button
                           key={tm}
@@ -1258,8 +1258,8 @@ export default function Recipes() {
                           onClick={() => setModalTargetMargin(tm)}
                           className={`px-2 py-0.5 rounded text-[11px] font-bold transition-all cursor-pointer ${
                             modalTargetMargin === tm
-                              ? 'bg-[#8B5CF6] text-white shadow-sm'
-                              : 'text-slate-400 hover:text-white'
+                              ? 'bg-[#314C3B] text-white shadow-sm'
+                              : 'text-[#788278] hover:text-[#26382D]'
                           }`}
                         >
                           {tm}%
@@ -1269,10 +1269,10 @@ export default function Recipes() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-400 text-[11px]">
+                    <span className="text-[#788278] text-[11px]">
                       Recommended Menu Price ({modalTargetMargin}%):
                     </span>
-                    <strong className="text-sm font-bold text-[#22C55E]">
+                    <strong className="text-sm font-bold text-[#66835F]">
                       ₹{preview.recommendedSp}
                     </strong>
                     {parseFloat(preview.recommendedSp) > 0 && (
@@ -1281,7 +1281,7 @@ export default function Recipes() {
                         onClick={() =>
                           setRecipeForm({ ...recipeForm, sellingPrice: preview.recommendedSp })
                         }
-                        className="px-2 py-0.5 rounded bg-[#22C55E]/15 hover:bg-[#22C55E]/25 text-[#22C55E] text-[10px] font-semibold border border-[#22C55E]/30 cursor-pointer"
+                        className="px-2 py-0.5 rounded bg-[#6E8A68]/15 hover:bg-[#6E8A68]/25 text-[#66835F] text-[10px] font-semibold border border-[#8AA184]/30 cursor-pointer"
                         title="Apply recommended selling price to form"
                       >
                         Apply Price
@@ -1292,7 +1292,7 @@ export default function Recipes() {
               </div>
 
               {/* Modal Actions */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E4E1D7]">
                 <Button
                   variant="secondary"
                   onClick={() => setIsModalOpen(false)}
@@ -1316,31 +1316,31 @@ export default function Recipes() {
       {/* QUICK INGREDIENT CREATION MODAL (TASK 1) */}
       {isQuickIngModalOpen && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative w-full max-w-md rounded-2xl bg-[#151D30] border border-[#8B5CF6]/40 p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="relative w-full max-w-md rounded-2xl bg-white border border-[#496B50]/40 p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E4E1D7]">
               <div>
                 <h4 className="text-base font-bold text-white">Create New Ingredient</h4>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#788278]">
                   Adds to database and auto-selects in recipe builder
                 </p>
               </div>
               <button
                 onClick={() => setIsQuickIngModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1 text-[#788278] hover:text-[#26382D] rounded-lg hover:bg-[#EEECE4]"
               >
                 <X size={16} />
               </button>
             </div>
 
             {quickIngError && (
-              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs">
+              <div className="p-3 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-xs">
                 {quickIngError}
               </div>
             )}
 
             <form onSubmit={handleSaveQuickIngredient} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#526257] mb-1">
                   Ingredient Name *
                 </label>
                 <input
@@ -1349,13 +1349,13 @@ export default function Recipes() {
                   placeholder="e.g. Cardamom, Olive Oil, Paneer"
                   value={quickIngForm.name}
                   onChange={(e) => setQuickIngForm({ ...quickIngForm, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1">
                     Category *
                   </label>
                   <select
@@ -1363,7 +1363,7 @@ export default function Recipes() {
                     onChange={(e) =>
                       setQuickIngForm({ ...quickIngForm, category: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white"
                   >
                     {INGREDIENT_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -1374,13 +1374,13 @@ export default function Recipes() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1">
                     Standard Unit *
                   </label>
                   <select
                     value={quickIngForm.unit}
                     onChange={(e) => setQuickIngForm({ ...quickIngForm, unit: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white"
                   >
                     {['kg', 'g', 'litre', 'ml', 'piece', 'dozen'].map((u) => (
                       <option key={u} value={u}>
@@ -1392,7 +1392,7 @@ export default function Recipes() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#526257] mb-1">
                   Price Per Unit (₹) *
                 </label>
                 <input
@@ -1405,12 +1405,12 @@ export default function Recipes() {
                   onChange={(e) =>
                     setQuickIngForm({ ...quickIngForm, pricePerUnit: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-[#526257] mb-1">
                   Supplier / Market Source
                 </label>
                 <input
@@ -1418,11 +1418,11 @@ export default function Recipes() {
                   placeholder="e.g. APMC Mandi, Local Dairy"
                   value={quickIngForm.supplier}
                   onChange={(e) => setQuickIngForm({ ...quickIngForm, supplier: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-xs text-white"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E4E1D7]">
                 <Button
                   variant="secondary"
                   size="sm"
@@ -1445,25 +1445,25 @@ export default function Recipes() {
       {/* ============================================================== */}
       {costAnalysisModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#151D30] border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white border border-[#E4E1D7] p-6 sm:p-8 shadow-2xl space-y-6">
             {/* Modal Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E4E1D7] gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#8B5CF6]/15 text-[#8B5CF6] border border-[#8B5CF6]/30 uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#314C3B]/15 text-[#496B50] border border-[#496B50]/30 uppercase tracking-wider">
                     {selectedAnalysisRecipe?.category || 'Recipe'}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-800 text-slate-300">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#EEECE4] text-[#526257]">
                     {selectedAnalysisRecipe?.servings || 1} Portion Servings
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-[#EAF0E6] text-[#66835F] border border-[#D8E2D3]">
                     Step 5 Cost Engine
                   </span>
                 </div>
                 <h3 className="text-xl font-extrabold text-white tracking-tight mt-1">
                   {selectedAnalysisRecipe?.name} – Cost Analysis
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#788278] mt-0.5">
                   Normalized ingredient costs, margin economics, and target price recommendations
                 </p>
               </div>
@@ -1473,10 +1473,10 @@ export default function Recipes() {
                   type="button"
                   onClick={() => handleTriggerRecalculate(selectedAnalysisRecipe?._id)}
                   disabled={recalculating}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#EEECE4] hover:bg-[#E8E6DD] border border-[#DEDCD2] flex items-center gap-1.5 transition-all shadow-sm cursor-pointer disabled:opacity-50"
                   title="Re-fetch latest MongoDB ingredient prices and recalculate financials"
                 >
-                  <RefreshCw size={13} className={recalculating ? 'animate-spin text-[#8B5CF6]' : ''} />
+                  <RefreshCw size={13} className={recalculating ? 'animate-spin text-[#496B50]' : ''} />
                   {recalculating ? 'Recalculating...' : 'Recalculate Live'}
                 </button>
                 <button
@@ -1485,7 +1485,7 @@ export default function Recipes() {
                     setCostAnalysisModalOpen(false);
                     setAnalysisData(null);
                   }}
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+                  className="p-1.5 text-[#788278] hover:text-[#26382D] rounded-lg hover:bg-[#EEECE4] transition-colors"
                 >
                   <X size={18} />
                 </button>
@@ -1494,18 +1494,18 @@ export default function Recipes() {
 
             {loadingAnalysis ? (
               <div className="py-16 text-center space-y-3">
-                <RefreshCw size={28} className="mx-auto text-[#8B5CF6] animate-spin" />
-                <p className="text-xs text-slate-400">Loading comprehensive cost analysis...</p>
+                <RefreshCw size={28} className="mx-auto text-[#496B50] animate-spin" />
+                <p className="text-xs text-[#788278]">Loading comprehensive cost analysis...</p>
               </div>
             ) : !analysisData ? (
-              <div className="py-12 text-center text-slate-400 text-xs">
+              <div className="py-12 text-center text-[#788278] text-xs">
                 No analysis data available.
               </div>
             ) : (
               <div className="space-y-6">
                 {/* Warnings Banner */}
                 {analysisData.warnings && analysisData.warnings.length > 0 && (
-                  <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1.5">
+                  <div className="p-4 rounded-xl bg-amber-500/10 border border-[#EAD8C5] text-amber-200 text-xs space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-amber-300">
                       <ShieldAlert size={15} />
                       <span>Calculation Engine Alerts</span>
@@ -1520,95 +1520,95 @@ export default function Recipes() {
 
                 {/* Key Financial Metrics Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <div className="p-3.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] text-center">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Batch Cost
                     </span>
                     <span className="text-base font-extrabold text-white mt-0.5 block">
                       ₹{analysisData.totalCost?.toFixed(2)}
                     </span>
-                    <span className="text-[10px] text-slate-500">all ingredients</span>
+                    <span className="text-[10px] text-[#8B9187]">all ingredients</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <div className="p-3.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] text-center">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Cost / Serving
                     </span>
-                    <span className="text-base font-extrabold text-amber-400 mt-0.5 block">
+                    <span className="text-base font-extrabold text-[#B77948] mt-0.5 block">
                       ₹{analysisData.costPerServing?.toFixed(2)}
                     </span>
-                    <span className="text-[10px] text-slate-500">{analysisData.servings} portion(s)</span>
+                    <span className="text-[10px] text-[#8B9187]">{analysisData.servings} portion(s)</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <div className="p-3.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] text-center">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Selling Price
                     </span>
                     <span className="text-base font-extrabold text-white mt-0.5 block">
                       ₹{analysisData.sellingPrice?.toFixed(2)}
                     </span>
-                    <span className="text-[10px] text-slate-500">menu price</span>
+                    <span className="text-[10px] text-[#8B9187]">menu price</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <div className="p-3.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] text-center">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Gross Profit
                     </span>
                     <span
                       className={`text-base font-extrabold mt-0.5 block ${
-                        analysisData.grossProfit >= 0 ? 'text-[#22C55E]' : 'text-rose-400'
+                        analysisData.grossProfit >= 0 ? 'text-[#66835F]' : 'text-[#A85D52]'
                       }`}
                     >
                       ₹{analysisData.grossProfit?.toFixed(2)}
                     </span>
-                    <span className="text-[10px] text-slate-500">per serving</span>
+                    <span className="text-[10px] text-[#8B9187]">per serving</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <div className="p-3.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] text-center">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Gross Margin
                     </span>
                     <span
                       className={`text-base font-extrabold mt-0.5 block ${
-                        analysisData.grossMarginPercent >= 0 ? 'text-[#22C55E]' : 'text-rose-400'
+                        analysisData.grossMarginPercent >= 0 ? 'text-[#66835F]' : 'text-[#A85D52]'
                       }`}
                     >
                       {analysisData.grossMarginPercent}%
                     </span>
-                    <span className="text-[10px] text-slate-500">target: 65%–75%</span>
+                    <span className="text-[10px] text-[#8B9187]">target: 65%–75%</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                  <div className="p-3.5 rounded-xl bg-[#F7F6F1]/80 border border-[#E4E1D7] text-center">
+                    <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                       Food Cost %
                     </span>
-                    <span className="text-base font-extrabold text-slate-300 mt-0.5 block">
+                    <span className="text-base font-extrabold text-[#526257] mt-0.5 block">
                       {analysisData.foodCostPercent !== undefined
                         ? `${analysisData.foodCostPercent}%`
                         : `${((analysisData.costPerServing / analysisData.sellingPrice) * 100).toFixed(1)}%`}
                     </span>
-                    <span className="text-[10px] text-slate-500">target: 25%–35%</span>
+                    <span className="text-[10px] text-[#8B9187]">target: 25%–35%</span>
                   </div>
                 </div>
 
                 {/* Target Gross Margin & Selling Price Recommendation Engine */}
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#8B5CF6]/15 via-slate-900/80 to-slate-900/80 border border-[#8B5CF6]/30 space-y-4">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#314C3B]/15 via-[#F7F6F1]/80 to-[#F7F6F1]/80 border border-[#496B50]/30 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <Sliders size={14} className="text-[#8B5CF6]" />
+                        <Sliders size={14} className="text-[#496B50]" />
                         <h4 className="text-sm font-bold text-white uppercase tracking-wider">
                           Selling Price Recommendation Engine
                         </h4>
                       </div>
-                      <p className="text-xs text-slate-300 mt-0.5">
+                      <p className="text-xs text-[#526257] mt-0.5">
                         Formula: <code className="text-amber-300">Recommended Price = Cost / (1 − Target Margin / 100)</code>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-slate-300 font-semibold">Target Margin:</span>
-                      <div className="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
+                      <span className="text-xs text-[#526257] font-semibold">Target Margin:</span>
+                      <div className="inline-flex rounded-lg bg-[#EEECE4] p-0.5 border border-[#DEDCD2]">
                         {[50, 60, 65, 70, 75, 80].map((m) => (
                           <button
                             key={m}
@@ -1616,8 +1616,8 @@ export default function Recipes() {
                             onClick={() => handleAnalysisTargetMarginChange(m)}
                             className={`px-2.5 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
                               analysisTargetMargin === m
-                                ? 'bg-[#8B5CF6] text-white shadow-sm'
-                                : 'text-slate-400 hover:text-white'
+                                ? 'bg-[#314C3B] text-white shadow-sm'
+                                : 'text-[#788278] hover:text-[#26382D]'
                             }`}
                           >
                             {m}%
@@ -1627,27 +1627,27 @@ export default function Recipes() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-[#F7F6F1]/90 border border-[#E4E1D7] text-center">
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                      <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                         Target Margin
                       </span>
-                      <span className="text-base font-extrabold text-[#8B5CF6]">
+                      <span className="text-base font-extrabold text-[#496B50]">
                         {analysisTargetMargin}%
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                      <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                         Recommended Menu Price
                       </span>
-                      <span className="text-xl font-extrabold text-[#22C55E]">
+                      <span className="text-xl font-extrabold text-[#66835F]">
                         ₹{analysisData.recommendedPrice?.recommendedSellingPrice?.toFixed(2) || '0.00'}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                      <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                         Resulting Profit / Serving
                       </span>
                       <span className="text-base font-extrabold text-white">
@@ -1656,7 +1656,7 @@ export default function Recipes() {
                     </div>
 
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">
+                      <span className="text-[10px] text-[#788278] uppercase tracking-wider block font-medium">
                         Price Adjustment Needed
                       </span>
                       {(() => {
@@ -1665,7 +1665,7 @@ export default function Recipes() {
                         return (
                           <span
                             className={`text-base font-extrabold ${
-                              diff > 0 ? 'text-amber-400' : diff < 0 ? 'text-blue-400' : 'text-slate-400'
+                              diff > 0 ? 'text-[#B77948]' : diff < 0 ? 'text-[#64796B]' : 'text-[#788278]'
                             }`}
                           >
                             {diff > 0 ? `+₹${diff.toFixed(2)}` : `₹${diff.toFixed(2)}`}
@@ -1679,18 +1679,18 @@ export default function Recipes() {
                 {/* Normalized Ingredient Cost Breakdown Table */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <Layers size={13} className="text-[#8B5CF6]" />
+                    <h4 className="text-xs font-bold text-[#526257] uppercase tracking-wider flex items-center gap-1.5">
+                      <Layers size={13} className="text-[#496B50]" />
                       Normalized Ingredient Cost Breakdown
                     </h4>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[#788278]">
                       Sorted by financial cost share descending
                     </span>
                   </div>
 
-                  <div className="overflow-x-auto rounded-xl border border-slate-800">
+                  <div className="overflow-x-auto rounded-xl border border-[#E4E1D7]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-900/90 text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-800">
+                      <thead className="bg-[#F7F6F1]/90 text-[#788278] font-semibold uppercase tracking-wider border-b border-[#E4E1D7]">
                         <tr>
                           <th className="py-2.5 px-4">Ingredient</th>
                           <th className="py-2.5 px-3">Category</th>
@@ -1701,20 +1701,20 @@ export default function Recipes() {
                           <th className="py-2.5 px-4 text-right">% of Recipe</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                      <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                         {analysisData.ingredientBreakdown?.map((item, idx) => (
-                          <tr key={idx} className="hover:bg-slate-800/40 transition-colors">
+                          <tr key={idx} className="hover:bg-[#F7F6F1] transition-colors">
                             <td className="py-2.5 px-4 font-semibold text-white">
                               <div>{item.name}</div>
                               {item.warning && (
-                                <span className="text-[10px] text-amber-400 block">{item.warning}</span>
+                                <span className="text-[10px] text-[#B77948] block">{item.warning}</span>
                               )}
                             </td>
-                            <td className="py-2.5 px-3 text-slate-400">{item.category}</td>
+                            <td className="py-2.5 px-3 text-[#788278]">{item.category}</td>
                             <td className="py-2.5 px-3 font-mono">
                               {item.rawQuantity} {item.recipeUnit}
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-slate-400">
+                            <td className="py-2.5 px-3 font-mono text-[#788278]">
                               {item.convertedQuantity} {item.baseUnit}
                             </td>
                             <td className="py-2.5 px-3 font-mono">
@@ -1723,7 +1723,7 @@ export default function Recipes() {
                             <td className="py-2.5 px-3 font-mono font-bold text-white">
                               ₹{item.cost?.toFixed(2)}
                             </td>
-                            <td className="py-2.5 px-4 text-right font-bold text-[#8B5CF6]">
+                            <td className="py-2.5 px-4 text-right font-bold text-[#496B50]">
                               {item.costPercentage}%
                             </td>
                           </tr>
@@ -1734,8 +1734,8 @@ export default function Recipes() {
                 </div>
 
                 {/* Modal Footer */}
-                <div className="flex items-center justify-between pt-4 border-t border-slate-800 text-xs">
-                  <span className="text-slate-400">
+                <div className="flex items-center justify-between pt-4 border-t border-[#E4E1D7] text-xs">
+                  <span className="text-[#788278]">
                     Engine: <strong className="text-white">recipeCalculationService.js</strong> · Precision: 2 decimals
                   </span>
                   <Button

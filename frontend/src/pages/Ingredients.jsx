@@ -186,7 +186,7 @@ export default function Ingredients() {
 
       {/* Success Notification */}
       {successMsg && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#22C55E]/15 border border-[#22C55E]/30 text-[#22C55E] text-sm font-medium">
+        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#6E8A68]/15 border border-[#8AA184]/30 text-[#66835F] text-sm font-medium">
           <Check size={16} />
           <span>{successMsg}</span>
         </div>
@@ -194,14 +194,14 @@ export default function Ingredients() {
 
       {/* Error Notice */}
       {error && (
-        <div className="flex items-center justify-between p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm">
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-sm">
           <div className="flex items-center gap-2">
-            <AlertTriangle size={16} className="text-rose-400 flex-shrink-0" />
+            <AlertTriangle size={16} className="text-[#A85D52] flex-shrink-0" />
             <span>{error}</span>
           </div>
           <button
             onClick={loadIngredients}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3E3DE] hover:bg-rose-500/30 text-rose-200 text-xs font-semibold cursor-pointer"
           >
             <RefreshCw size={12} />
             Retry
@@ -210,7 +210,7 @@ export default function Ingredients() {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-4 rounded-2xl bg-[#151D30] border border-slate-800/80">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#E4E1D7]">
         <SearchBar
           value={searchQuery}
           onChange={setSearchQuery}
@@ -221,7 +221,7 @@ export default function Ingredients() {
 
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
-          <span className="text-xs text-slate-400 flex items-center gap-1 mr-1 hidden sm:flex">
+          <span className="text-xs text-[#788278] flex items-center gap-1 mr-1 hidden sm:flex">
             <Filter size={12} />
             Category:
           </span>
@@ -231,8 +231,8 @@ export default function Ingredients() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#8B5CF6] text-white shadow-sm shadow-[#8B5CF6]/30'
-                  : 'bg-slate-800/60 text-slate-400 hover:text-slate-200 hover:bg-slate-800 border border-slate-700/50'
+                  ? 'bg-[#314C3B] text-white shadow-sm shadow-[#314C3B]/30'
+                  : 'bg-[#F4F2EC] text-[#788278] hover:text-[#34483B] hover:bg-[#EEECE4] border border-[#E4E1D7]'
               }`}
             >
               {cat}
@@ -243,7 +243,7 @@ export default function Ingredients() {
 
       {/* Content Table / Empty State */}
       {loading ? (
-        <div className="h-96 rounded-2xl bg-[#151D30] border border-slate-800/80 animate-pulse" />
+        <div className="h-96 rounded-2xl bg-white border border-[#E4E1D7] animate-pulse" />
       ) : filteredIngredients.length === 0 ? (
         <EmptyState
           icon={ShoppingBasket}
@@ -268,10 +268,10 @@ export default function Ingredients() {
           }}
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl bg-[#151D30] border border-slate-800/80 shadow-sm">
+        <div className="overflow-hidden rounded-2xl bg-white border border-[#E4E1D7] shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-900/60 border-b border-slate-800/80 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <thead className="bg-[#F7F6F1] border-b border-[#E4E1D7] text-xs font-semibold uppercase tracking-wider text-[#788278]">
                 <tr>
                   <th className="py-3.5 px-6">Ingredient Name</th>
                   <th className="py-3.5 px-4">Category</th>
@@ -281,40 +281,40 @@ export default function Ingredients() {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
+              <tbody className="divide-y divide-[#E9E6DE] text-[#526257]">
                 {filteredIngredients.map((ing) => (
                   <tr
                     key={ing._id}
-                    className="hover:bg-slate-800/40 transition-colors"
+                    className="hover:bg-[#F7F6F1] transition-colors"
                   >
                     <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#8B5CF6] flex-shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#314C3B]/15 border border-[#496B50]/30 flex items-center justify-center text-[#496B50] flex-shrink-0">
                         <Utensils size={14} />
                       </div>
                       <div>
                         <span>{ing.name}</span>
                         {ing.isDemo && (
-                          <span className="ml-2 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-medium bg-[#8B5CF6]/10 text-[#8B5CF6] border border-[#8B5CF6]/20">
+                          <span className="ml-2 inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-medium bg-[#314C3B]/10 text-[#496B50] border border-[#496B50]/20">
                             Demo
                           </span>
                         )}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700/60">
+                      <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#EEECE4] text-[#526257] border border-[#E4E1D7]">
                         {ing.category}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-slate-400">{ing.unit}</td>
+                    <td className="py-3.5 px-4 font-mono text-[#788278]">{ing.unit}</td>
                     <td className="py-3.5 px-4">
                       <span className="text-base font-bold text-white">
                         ₹{Number(ing.pricePerUnit).toFixed(2)}
                       </span>
-                      <span className="text-xs text-slate-400 ml-1">/ {ing.unit}</span>
+                      <span className="text-xs text-[#788278] ml-1">/ {ing.unit}</span>
                     </td>
-                    <td className="py-3.5 px-6 text-xs text-slate-400">
-                      <div className="flex items-center gap-1.5 text-slate-300">
-                        <ShieldCheck size={13} className="text-[#22C55E]" />
+                    <td className="py-3.5 px-6 text-xs text-[#788278]">
+                      <div className="flex items-center gap-1.5 text-[#526257]">
+                        <ShieldCheck size={13} className="text-[#66835F]" />
                         <span className="truncate max-w-xs">
                           {ing.supplier || ing.priceSource}
                         </span>
@@ -325,14 +325,14 @@ export default function Ingredients() {
                         <button
                           onClick={() => openEditModal(ing)}
                           title="Edit ingredient"
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                          className="p-1.5 rounded-lg text-[#788278] hover:text-[#26382D] hover:bg-[#EEECE4] transition-colors"
                         >
                           <Edit2 size={14} />
                         </button>
                         <button
                           onClick={() => handleDelete(ing)}
                           title="Delete ingredient"
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                          className="p-1.5 rounded-lg text-[#788278] hover:text-[#A85D52] hover:bg-[#F8EEEB] transition-colors"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -349,28 +349,28 @@ export default function Ingredients() {
       {/* CREATE / EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg rounded-2xl bg-[#151D30] border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div className="relative w-full max-w-lg rounded-2xl bg-white border border-[#E4E1D7] p-6 sm:p-8 shadow-2xl space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E4E1D7]">
               <h3 className="text-lg font-bold text-white">
                 {editingIngredient ? 'Edit Ingredient' : 'Add New Ingredient'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1 text-[#788278] hover:text-[#26382D] rounded-lg hover:bg-[#EEECE4]"
               >
                 <X size={18} />
               </button>
             </div>
 
             {formError && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs">
+              <div className="p-3 rounded-xl bg-[#F8EEEB] border border-[#EBD4CE] text-[#A85D52] text-xs">
                 {formError}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Ingredient Name *
                 </label>
                 <input
@@ -379,19 +379,19 @@ export default function Ingredients() {
                   placeholder="e.g. Basmati Rice, Cumin Seeds, Milk"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Category *
                   </label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   >
                     {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                       <option key={c} value={c}>
@@ -402,13 +402,13 @@ export default function Ingredients() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Unit of Measurement *
                   </label>
                   <select
                     value={formData.unit}
                     onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   >
                     {UNITS.map((u) => (
                       <option key={u} value={u}>
@@ -420,7 +420,7 @@ export default function Ingredients() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                   Price Per Unit (₹) *
                 </label>
                 <input
@@ -431,13 +431,13 @@ export default function Ingredients() {
                   placeholder="e.g. 48.50"
                   value={formData.pricePerUnit}
                   onChange={(e) => setFormData({ ...formData, pricePerUnit: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Supplier / Mandi
                   </label>
                   <input
@@ -445,12 +445,12 @@ export default function Ingredients() {
                     placeholder="e.g. APMC Mandi"
                     value={formData.supplier}
                     onChange={(e) => setFormData({ ...formData, supplier: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#526257] mb-1.5">
                     Price Source
                   </label>
                   <input
@@ -458,12 +458,12 @@ export default function Ingredients() {
                     placeholder="e.g. Direct Invoice"
                     value={formData.priceSource}
                     onChange={(e) => setFormData({ ...formData, priceSource: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-[#8B5CF6]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F6F1] border border-[#DEDCD2] text-sm text-white focus:outline-none focus:border-[#496B50]"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E4E1D7]">
                 <Button
                   variant="secondary"
                   onClick={() => setIsModalOpen(false)}
